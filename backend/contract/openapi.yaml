@@ -527,6 +527,31 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DiningTableDto'
+    put:
+      tags: [AdminTables]
+      operationId: replaceTables
+      summary: Пакетная синхронизация столиков ресторана (под форму кабинета владельца)
+      x-access: [OWNER, MODERATOR]
+      parameters:
+        - $ref: '#/components/parameters/RestaurantIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/SyncTableItemRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DiningTableDto'
+        '409':
+          $ref: '#/components/responses/TableInUseError'
 
   /admin/tables/{tableId}:
     patch:
@@ -571,6 +596,25 @@ paths:
       x-access: [OWNER, MODERATOR]
       parameters:
         - $ref: '#/components/parameters/RestaurantIdPath'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagedMenuDto'
+    put:
+      tags: [AdminMenu]
+      operationId: replaceManagedMenu
+      summary: Пакетное сохранение полного меню ресторана (под MenuEditor фронта)
+      x-access: [OWNER, MODERATOR]
+      parameters:
+        - $ref: '#/components/parameters/RestaurantIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReplaceMenuRequest'
       responses:
         '200':
           content:
@@ -1036,15 +1080,9 @@ components:
         detail:
           type: string
         fieldErrors:
-          type: array
-          items:
-            type: object
-            required: [field, message]
-            properties:
-              field:
-                type: string
-              message:
-                type: string
+          type: object
+          additionalProperties:
+            type: string
 
     UserDto:
       type: object
@@ -1111,18 +1149,25 @@ components:
 
     RestaurantDetailDto:
       type: object
-      required: [id, name, address, phone, timeZone, sittingMinutes, slotMinutes]
+      required: [id, name, city, address, phone, timeZone, sittingMinutes, slotMinutes]
       properties:
         id:
           type: string
           format: uuid
         name:
           type: string
+        city:
+          type: string
+          example: "Бишкек"
         description:
+          type: string
+        about:
           type: string
         address:
           type: string
         phone:
+          type: string
+        image:
           type: string
         timeZone:
           type: string
@@ -1134,16 +1179,24 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/OpeningHoursDto'
+        hours:
+          type: array
+          items:
+            $ref: '#/components/schemas/OpeningHoursDto'
 
     ManagedRestaurantDto:
       allOf:
         - $ref: '#/components/schemas/RestaurantDetailDto'
         - type: object
-          required: [ownerId, status, minLeadMinutes, maxAdvanceDays]
+          required: [ownerId, status, minLeadMinutes, maxAdvanceDays, createdAt]
           properties:
             ownerId:
               type: string
               format: uuid
+            ownerName:
+              type: string
+            ownerEmail:
+              type: string
             status:
               type: string
               enum: [DRAFT, PUBLISHED, HIDDEN]
@@ -1151,6 +1204,9 @@ components:
               type: integer
             maxAdvanceDays:
               type: integer
+            createdAt:
+              type: string
+              format: date-time
 
     OpeningHoursDto:
       type: object
@@ -1166,6 +1222,16 @@ components:
         closesAt:
           type: string
           example: "23:00:00"
+        day:
+          type: integer
+          minimum: 1
+          maximum: 7
+        opens:
+          type: string
+          example: "12:00"
+        closes:
+          type: string
+          example: "23:00"
 
     DiningTableDto:
       type: object
@@ -1208,7 +1274,7 @@ components:
 
     PublicMenuItemDto:
       type: object
-      required: [id, name, priceAmount, currency]
+      required: [id, name, priceAmount, price, currency, available]
       properties:
         id:
           type: string
@@ -1220,9 +1286,14 @@ components:
         priceAmount:
           type: string
           example: "1250.00"
+        price:
+          type: string
+          example: "1250.00"
         currency:
           type: string
           example: "KGS"
+        available:
+          type: boolean
 
     AvailabilityDto:
       type: object
@@ -1354,6 +1425,9 @@ components:
           type: string
         message:
           type: string
+        telegramUserId:
+          type: integer
+          format: int64
         consentAccepted:
           type: boolean
         consentVersion:
@@ -1392,11 +1466,15 @@ components:
 
     BookingStatsDto:
       type: object
-      required: [totalBookings, totalCovers, cancelledBookings, cancellationRate, webBookings, telegramBookings, dailySeries]
+      required: [totalBookings, confirmedBookings, totalCovers, covers, cancelledBookings, cancellationRate, webBookings, telegramBookings, dailySeries, days, sources]
       properties:
         totalBookings:
           type: integer
+        confirmedBookings:
+          type: integer
         totalCovers:
+          type: integer
+        covers:
           type: integer
         cancelledBookings:
           type: integer
@@ -1409,16 +1487,51 @@ components:
         dailySeries:
           type: array
           items:
-            type: object
-            required: [date, bookings, covers]
-            properties:
-              date:
-                type: string
-                format: date
-              bookings:
-                type: integer
-              covers:
-                type: integer
+            $ref: '#/components/schemas/DailyStatsPointDto'
+        days:
+          type: array
+          items:
+            $ref: '#/components/schemas/DailyStatsPointDto'
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceStatsPointDto'
+
+    DailyStatsPointDto:
+      type: object
+      required: [date, bookings, total, confirmed, cancelled, covers]
+      properties:
+        date:
+          type: string
+          format: date
+        bookings:
+          type: integer
+        total:
+          type: integer
+        confirmed:
+          type: integer
+        cancelled:
+          type: integer
+        covers:
+          type: integer
+
+    SourceStatsPointDto:
+      type: object
+      required: [source, percent, total, confirmed, cancelled, covers]
+      properties:
+        source:
+          type: string
+          enum: [WEB, TELEGRAM]
+        percent:
+          type: integer
+        total:
+          type: integer
+        confirmed:
+          type: integer
+        cancelled:
+          type: integer
+        covers:
+          type: integer
 
     CreateRestaurantRequest:
       type: object
@@ -1429,11 +1542,17 @@ components:
           format: uuid
         name:
           type: string
+        city:
+          type: string
         description:
+          type: string
+        about:
           type: string
         address:
           type: string
         phone:
+          type: string
+        image:
           type: string
 
     UpdateRestaurantRequest:
@@ -1441,11 +1560,17 @@ components:
       properties:
         name:
           type: string
+        city:
+          type: string
         description:
+          type: string
+        about:
           type: string
         address:
           type: string
         phone:
+          type: string
+        image:
           type: string
         sittingMinutes:
           type: integer
@@ -1455,6 +1580,22 @@ components:
           type: integer
         maxAdvanceDays:
           type: integer
+
+    SyncTableItemRequest:
+      type: object
+      required: [label, seats]
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        seats:
+          type: integer
+          minimum: 1
+          maximum: 50
+        active:
+          type: boolean
+          default: true
 
     CreateTableRequest:
       type: object
@@ -1493,15 +1634,57 @@ components:
           type: string
         phone:
           type: string
+        locale:
+          type: string
+          enum: [ru, en]
 
     CreateOwnerResponse:
       type: object
-      required: [user, temporaryPassword]
+      required: [user, temporaryPassword, tempPassword]
       properties:
         user:
           $ref: '#/components/schemas/UserDto'
         temporaryPassword:
           type: string
+        tempPassword:
+          type: string
+
+    ReplaceMenuRequest:
+      type: object
+      required: [sections]
+      properties:
+        sections:
+          type: array
+          items:
+            type: object
+            required: [name, items]
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              position:
+                type: integer
+              items:
+                type: array
+                items:
+                  type: object
+                  required: [name]
+                  properties:
+                    id:
+                      type: string
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    priceAmount:
+                      type: string
+                    price:
+                      type: string
+                    available:
+                      type: boolean
+                    position:
+                      type: integer
 
     ManagedMenuDto:
       type: object
@@ -1553,6 +1736,8 @@ components:
         description:
           type: string
         priceAmount:
+          type: string
+        price:
           type: string
         currency:
           type: string

@@ -69,6 +69,7 @@ services:
       APP_API_BASE_URL: http://api:8080/api/v1
       APP_BOT_SERVICE_TOKEN: ${APP_BOT_SERVICE_TOKEN}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-tablemint_bot}
       JAVA_TOOL_OPTIONS: ${BOT_JAVA_TOOL_OPTIONS:--Xmx256m}
     networks:
       - tablemint-net

@@ -1,12 +1,18 @@
-# Environment and secrets
+# Environment and secrets (NEVER commit real tokens or passwords)
 .env
-deploy/.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
 
 # Java & Gradle
 .gradle/
-build/
-!gradle/wrapper/gradle-wrapper.jar
-!gradle/wrapper/gradle-wrapper.properties
+**/build/
+**/bin/
+**/out/
+!**/gradle/wrapper/gradle-wrapper.jar
+!**/gradle/wrapper/gradle-wrapper.properties
 
 # IDE & Editors
 .idea/

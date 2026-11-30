@@ -93,10 +93,31 @@ docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.local.yml u
 docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.local.yml up db
 ```
 
-### 4. Запуск Spring Boot API локально
-```bash
-cd api
-./gradlew bootRun --args='--spring.profiles.active=local'
+### 4. Запуск Spring Boot API и Telegram-бота локально (Windows PowerShell)
+Подробная инструкция по подключению PostgreSQL и `.env`: [`docs/DATABASE_SETUP.md`](docs/DATABASE_SETUP.md).
+
+```powershell
+# Терминал 1 — Backend API (порт 8080, профиль local с демо-данными)
+cd backend\api
+.\gradlew.bat bootRun --args="--spring.profiles.active=local"
+
+# Терминал 2 — Telegram-бот (после заполнения backend\bot\.env)
+cd backend\bot
+.\gradlew.bat bootRun
+```
+
+### 5. Проверка тестов, покрытия JaCoCo и паритета локалей
+```powershell
+# Проверка 100% паритета ключей RU/EN
+node backend/scripts/check-i18n.mjs
+
+# Тесты API + проверка порогов JaCoCo (>=85% общий, >=95% booking.* и contact.*)
+cd backend\api
+.\gradlew.bat check jacocoTestReport
+
+# Тесты Telegram-бота
+cd ..\bot
+.\gradlew.bat check jacocoTestReport
 ```
 
 API будет доступен по адресу: `http://localhost:8080/api/v1`  
