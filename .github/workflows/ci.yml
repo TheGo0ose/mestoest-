@@ -2,11 +2,40 @@ name: TableMint CI
 
 on:
   push:
-    branches: [main, develop, back, front]
+    branches: [master, main, develop, back, front]
   pull_request:
-    branches: [main, develop, back, front]
+    branches: [master, main, develop, back, front]
 
 jobs:
+  frontend:
+    name: Frontend (i18n + Typecheck + Next Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: front
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: front/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify frontend i18n keys
+        run: npm run i18n:check
+
+      - name: Run TypeScript check
+        run: npm run typecheck
+
+      - name: Build Next.js standalone app
+        run: npm run build
+
   i18n-and-contract:
     name: Contract & i18n Parity
     runs-on: ubuntu-latest

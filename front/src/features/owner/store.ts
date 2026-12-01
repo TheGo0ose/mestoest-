@@ -1,0 +1,98 @@
+import { apiFetch } from '@/api/client';
+import type { MenuSection, OpeningHours } from '@/mocks/restaurants';
+import type { OwnerRestaurant, OwnerTable, RestaurantStatus } from './types';
+
+type ManagedRestaurantWire = {
+  id: string;
+  city?: string;
+  image?: string;
+  status: RestaurantStatus;
+  name: string;
+  description?: string;
+  address: string;
+  phone: string;
+  hours?: OpeningHours[];
+  openingHours?: Array<{ dayOfWeek: number; opensAt: string; closesAt: string; day?: number; opens?: string; closes?: string }>;
+};
+
+type ManagedMenuWire = {
+  sections?: Array<{
+    id: string;
+    name: string;
+    items?: Array<{
+      id: string;
+      name: string;
+      description?: string;
+      price?: string;
+      priceAmount?: string;
+      available: boolean;
+    }>;
+  }>;
+};
+
+function emptyOwnerRestaurant(): OwnerRestaurant {
+  return {
+    id: '',
+    city: 'Бишкек',
+    status: 'DRAFT',
+    name: '',
+    description: '',
+    address: '',
+    phone: '',
+    hours: [],
+    tables: [],
+    menu: [],
+  };
+}
+
+export async function getOwnerRestaurant(): Promise<OwnerRestaurant> {
+  const listRes = await apiFetch<ManagedRestaurantWire[]>('/admin/restaurants');
+  const first = listRes.ok && Array.isArray(listRes.data) ? listRes.data[0] : undefined;
+  if (!first) {
+    return emptyOwnerRestaurant();
+  }
+
+  const [tablesRes, menuRes] = await Promise.all([
+    apiFetch<OwnerTable[]>(`/admin/restaurants/${encodeURIComponent(first.id)}/tables`),
+    apiFetch<ManagedMenuWire>(`/admin/restaurants/${encodeURIComponent(first.id)}/menu`),
+  ]);
+
+  const hours: OpeningHours[] = Array.isArray(first.hours) && first.hours.length > 0
+    ? first.hours
+    : (first.openingHours ?? []).map((h) => ({
+        day: h.day ?? h.dayOfWeek,
+        opens: h.opens ?? h.opensAt.slice(0, 5),
+        closes: h.closes ?? h.closesAt.slice(0, 5),
+      }));
+
+  const menu: MenuSection[] = (menuRes.data?.sections ?? []).map((sec) => ({
+    id: sec.id,
+    name: sec.name,
+    items: (sec.items ?? []).map((item) => ({
+      id: item.id,
+      name: item.name,
+      description: item.description ?? '',
+      price: item.price ?? item.priceAmount ?? '0.00',
+      available: Boolean(item.available),
+    })),
+  }));
+
+  return {
+    id: first.id,
+    city: first.city ?? 'Бишкек',
+    image: first.image,
+    status: first.status,
+    name: first.name,
+    description: first.description ?? '',
+    address: first.address,
+    phone: first.phone,
+    hours,
+    tables: tablesRes.ok && Array.isArray(tablesRes.data) ? tablesRes.data : [],
+    menu,
+  };
+}
+
+export function isMenuSaved(restaurant?: OwnerRestaurant): boolean {
+  if (!restaurant) return false;
+  return restaurant.menu.some((s) => s.items.length > 0);
+}

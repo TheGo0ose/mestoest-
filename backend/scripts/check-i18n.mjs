@@ -40,8 +40,26 @@ function flattenJson(obj, prefix = '', out = new Map()) {
 }
 
 function extractPlaceholders(text) {
-  const matches = text.match(/\{[^}]+\}/g) || [];
-  return [...new Set(matches)].sort().join(',');
+  // Extract top-level {var} and {var, plural/select, ...} variable names at brace depth 1
+  const vars = new Set();
+  let depth = 0;
+  let start = -1;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '{') {
+      depth++;
+      if (depth === 1) start = i + 1;
+    } else if (ch === '}') {
+      if (depth === 1 && start !== -1) {
+        const inner = text.slice(start, i).trim();
+        const varName = inner.split(/[\s,]/)[0];
+        if (varName) vars.add(varName);
+        start = -1;
+      }
+      if (depth > 0) depth--;
+    }
+  }
+  return [...vars].sort().join(',');
 }
 
 function compareBundles(label, ruMap, enMap, errors) {
