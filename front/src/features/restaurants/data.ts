@@ -1,6 +1,6 @@
 import { apiFetch } from '@/api/client';
 import type { MenuSection, OpeningHours, Restaurant } from '@/mocks/restaurants';
-import { getOwnerRestaurant } from '@/features/owner/store';
+import { getOwnerRestaurant, getOwnerRestaurants } from '@/features/owner/store';
 
 type RestaurantPageWire = {
   items?: Restaurant[];
@@ -39,10 +39,16 @@ export async function fetchRestaurant(id: string): Promise<Restaurant | null> {
 
 export async function fetchMenu(restaurantId: string): Promise<MenuSection[]> {
   if (!restaurantId) return [];
-  const res = await apiFetch<PublicMenuWire>(`/restaurants/${encodeURIComponent(restaurantId)}/menu`);
+  const res = await apiFetch<PublicMenuWire>(
+    `/restaurants/${encodeURIComponent(restaurantId)}/menu`,
+  );
   return res.ok && res.data?.sections ? res.data.sections : [];
 }
 
 export async function fetchManagedRestaurant() {
   return getOwnerRestaurant();
+}
+
+export async function fetchManagedRestaurants() {
+  return getOwnerRestaurants();
 }

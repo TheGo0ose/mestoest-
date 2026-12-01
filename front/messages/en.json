@@ -477,7 +477,18 @@
     "markHandledHint": "Contact the guest by the phone provided, then mark the request. Processing time will be saved.",
     "contactsNotChat": "This is not a chat. Replies are not sent through TableMint. A handled request can be returned to “New”.",
     "contactsFictional": "All personal data in the mockup is fictional.",
-    "emptyTab": "This tab is empty for now."
+    "emptyTab": "This tab is empty for now.",
+
+    "statsLabel": "S1 / STATISTICS · OWNER",
+    "statsTitle": "Booking statistics",
+    "statsSubtitle": "Bookings and guests of your restaurant for the selected period.",
+    "statsOwnerScope": "Your restaurants only · {name}",
+    "statsMetricTotalHint": "{confirmed} confirmed + {cancelled} cancelled",
+    "statsInfoTitle": "Anonymized statistics only",
+    "statsInfoText": "Only your restaurants are accessible. Covers — sum of guests for confirmed bookings. Cancellation rate — {cancelled} / {total} × 100% = {rate}%. Names, phone numbers and messages are not shown here.",
+    "statsForbiddenTitle": "No access to this restaurant's statistics",
+    "statsForbiddenText": "You can only view statistics for restaurants assigned to your account.",
+    "statsBackToOwn": "Back to my restaurant's statistics"
   },
   "moderator": {
     "label": "M1 / MODERATION",

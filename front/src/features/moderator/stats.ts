@@ -30,6 +30,9 @@ export type PlatformStats = {
   sources: SourceStats[];
 };
 
+export type OwnerStatsResult =
+  { ok: true; restaurantId: string; stats: PlatformStats } | { ok: false; code: 'FORBIDDEN' };
+
 type BookingStatsWire = {
   totalBookings: number;
   confirmedBookings: number;
@@ -37,6 +40,13 @@ type BookingStatsWire = {
   covers?: number;
   totalCovers?: number;
   cancellationRate: number;
+  dailySeries?: Array<{
+    date: string;
+    total: number;
+    confirmed: number;
+    cancelled: number;
+    covers: number;
+  }>;
   days?: Array<{
     date: string;
     total: number;
@@ -47,11 +57,35 @@ type BookingStatsWire = {
   sources?: SourceStats[];
 };
 
+function defaultSources(): SourceStats[] {
+  return [
+    { source: 'WEB', percent: 0, total: 0, confirmed: 0, cancelled: 0, covers: 0 },
+    { source: 'TELEGRAM', percent: 0, total: 0, confirmed: 0, cancelled: 0, covers: 0 },
+  ];
+}
+
+function emptyStats(locale: string): PlatformStats {
+  return {
+    periodLabel: '—',
+    totalBookings: 0,
+    confirmedBookings: 0,
+    cancelledBookings: 0,
+    covers: 0,
+    cancellationRate: locale === 'en' ? '0.0' : '0,0',
+    days: [],
+    sources: defaultSources(),
+  };
+}
+
 function formatDayLabels(isoDate: string, locale: string) {
   const [y, m, d] = isoDate.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
   const tag = locale === 'en' ? 'en-US' : 'ru-RU';
-  const shortFmt = new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const shortFmt = new Intl.DateTimeFormat(tag, {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
   const fullFmt = new Intl.DateTimeFormat(tag, {
     weekday: 'long',
     day: 'numeric',
@@ -64,30 +98,8 @@ function formatDayLabels(isoDate: string, locale: string) {
   return { label, fullLabel };
 }
 
-export async function getPlatformStats(
-  restaurantId?: string,
-  locale = 'ru',
-): Promise<PlatformStats> {
-  const query = restaurantId ? `?restaurantId=${encodeURIComponent(restaurantId)}` : '';
-  const res = await apiFetch<BookingStatsWire>(`/admin/stats/bookings${query}`, { locale });
-
-  if (!res.ok || !res.data) {
-    return {
-      periodLabel: '—',
-      totalBookings: 0,
-      confirmedBookings: 0,
-      cancelledBookings: 0,
-      covers: 0,
-      cancellationRate: locale === 'en' ? '0.0' : '0,0',
-      days: [],
-      sources: [
-        { source: 'WEB', percent: 0, total: 0, confirmed: 0, cancelled: 0, covers: 0 },
-        { source: 'TELEGRAM', percent: 0, total: 0, confirmed: 0, cancelled: 0, covers: 0 },
-      ],
-    };
-  }
-
-  const rawDays = res.data.days ?? [];
+function mapBookingStats(data: BookingStatsWire, locale: string): PlatformStats {
+  const rawDays = data.days ?? data.dailySeries ?? [];
   const days: DailyStats[] = rawDays.map((pt) => {
     const { label, fullLabel } = formatDayLabels(pt.date, locale);
     return {
@@ -101,23 +113,75 @@ export async function getPlatformStats(
     };
   });
 
-  const periodLabel =
-    days.length > 0 ? `${days[0].label} — ${days[days.length - 1].label}` : '—';
+  const periodLabel = days.length > 0 ? `${days[0].label} — ${days[days.length - 1].label}` : '—';
 
-  const ratePct = (Number(res.data.cancellationRate ?? 0) * 100).toFixed(1);
+  const ratePct = (Number(data.cancellationRate ?? 0) * 100).toFixed(1);
   const formattedRate = locale === 'en' ? ratePct : ratePct.replace('.', ',');
 
   return {
     periodLabel,
-    totalBookings: res.data.totalBookings ?? 0,
-    confirmedBookings: res.data.confirmedBookings ?? 0,
-    cancelledBookings: res.data.cancelledBookings ?? 0,
-    covers: res.data.covers ?? res.data.totalCovers ?? 0,
+    totalBookings: data.totalBookings ?? 0,
+    confirmedBookings: data.confirmedBookings ?? 0,
+    cancelledBookings: data.cancelledBookings ?? 0,
+    covers: data.covers ?? data.totalCovers ?? 0,
     cancellationRate: formattedRate,
     days,
-    sources: res.data.sources ?? [
-      { source: 'WEB', percent: 0, total: 0, confirmed: 0, cancelled: 0, covers: 0 },
-      { source: 'TELEGRAM', percent: 0, total: 0, confirmed: 0, cancelled: 0, covers: 0 },
-    ],
+    sources: data.sources && data.sources.length > 0 ? data.sources : defaultSources(),
+  };
+}
+
+/** Статистика всей платформы или выбранного ресторана для модератора */
+export async function getPlatformStats(
+  restaurantId?: string,
+  locale = 'ru',
+): Promise<PlatformStats> {
+  const query = restaurantId ? `?restaurantId=${encodeURIComponent(restaurantId)}` : '';
+  const res = await apiFetch<BookingStatsWire>(`/admin/stats/bookings${query}`, { locale });
+
+  if (!res.ok || !res.data) {
+    return emptyStats(locale);
+  }
+
+  return mapBookingStats(res.data, locale);
+}
+
+/**
+ * Статистика строго в пределах ресторанов текущего владельца.
+ * При попытке передать чужой restaurantId возвращает FORBIDDEN.
+ */
+export async function getOwnerRestaurantStats(
+  allowedRestaurantIds: string[],
+  requestedRestaurantId?: string,
+  locale = 'ru',
+): Promise<OwnerStatsResult> {
+  if (allowedRestaurantIds.length === 0) {
+    return { ok: false, code: 'FORBIDDEN' };
+  }
+
+  const targetId = requestedRestaurantId || allowedRestaurantIds[0];
+  if (!allowedRestaurantIds.includes(targetId)) {
+    return { ok: false, code: 'FORBIDDEN' };
+  }
+
+  const res = await apiFetch<BookingStatsWire>(
+    `/admin/stats/bookings?restaurantId=${encodeURIComponent(targetId)}`,
+    { locale },
+  );
+
+  if (!res.ok) {
+    if (res.status === 403 || res.status === 404) {
+      return { ok: false, code: 'FORBIDDEN' };
+    }
+    return {
+      ok: true,
+      restaurantId: targetId,
+      stats: emptyStats(locale),
+    };
+  }
+
+  return {
+    ok: true,
+    restaurantId: targetId,
+    stats: res.data ? mapBookingStats(res.data, locale) : emptyStats(locale),
   };
 }
