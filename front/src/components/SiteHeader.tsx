@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { logoutAction } from '@/features/auth/actions';
 import { getCurrentUser } from '@/features/auth/session';
 import { Link } from '@/i18n/navigation';
+import { BrandLogo } from './BrandLogo';
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { NavLink } from './NavLink';
 
@@ -13,7 +14,7 @@ export async function SiteHeader() {
   return (
     <header className="mx-auto mt-8 flex max-w-6xl items-center justify-between rounded-full bg-white px-8 py-4 shadow-[0_0_40px_rgba(0,0,0,0.08)]">
       <Link href="/" className="flex items-center gap-3">
-        <div className="h-10 w-10 rounded-xl bg-[#FDE7E0]" />
+        <BrandLogo size={40} />
         <span className="text-xl font-semibold">TableMint</span>
       </Link>
 

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { MapPin } from 'lucide-react';
+import { BrandLogo } from '@/components/BrandLogo';
 import { LocaleSwitcher } from '@/components/LocaleSwitcher';
 import { fetchRestaurants } from '@/features/restaurants/data';
 import { Link } from '@/i18n/navigation';
@@ -39,8 +40,9 @@ export async function AuthShell({ children }: { children: ReactNode }) {
 
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24">
         <div className="absolute top-6 right-6 left-6 flex items-center justify-between">
-          <Link href="/" className="text-lg font-semibold">
-            TableMint
+          <Link href="/" className="flex items-center gap-2.5 text-lg font-semibold">
+            <BrandLogo size={36} />
+            <span>TableMint</span>
           </Link>
           <LocaleSwitcher />
         </div>
