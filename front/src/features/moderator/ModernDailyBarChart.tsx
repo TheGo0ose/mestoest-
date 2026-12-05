@@ -18,8 +18,10 @@ export function ModernDailyBarChart({
   const t = useTranslations('moderator');
   const [activeDay, setActiveDay] = useState<DailyStats | null>(null);
 
-  const maxValue = 24; // Верхняя граница шкалы (как на макете)
-  const yTicks = [24, 18, 12, 6, 0];
+  const peak = Math.max(...days.map((d) => d.total), 0);
+  const step = peak <= 12 ? 3 : Math.max(6, Math.ceil(peak / 4 / 3) * 3);
+  const maxValue = step * 4;
+  const yTicks = [step * 4, step * 3, step * 2, step, 0];
 
   return (
     <section className="rounded-3xl bg-white p-8 shadow-sm">
@@ -52,12 +54,18 @@ export function ModernDailyBarChart({
               <span className="text-neutral-400">·</span>
               <span className="text-emerald-400">
                 {t('chartTooltipConfirmed', { count: activeDay.confirmed })} (
-                {Math.round((activeDay.confirmed / activeDay.total) * 100)}%)
+                {activeDay.total > 0
+                  ? Math.round((activeDay.confirmed / activeDay.total) * 100)
+                  : 0}
+                %)
               </span>
               <span className="text-neutral-400">·</span>
               <span className="text-orange-400">
                 {t('chartTooltipCancelled', { count: activeDay.cancelled })} (
-                {Math.round((activeDay.cancelled / activeDay.total) * 100)}%)
+                {activeDay.total > 0
+                  ? Math.round((activeDay.cancelled / activeDay.total) * 100)
+                  : 0}
+                %)
               </span>
             </div>
           ) : (
@@ -94,9 +102,9 @@ export function ModernDailyBarChart({
             {/* Столбцы по дням */}
             <div className="relative grid h-64 grid-cols-7 items-end gap-2 px-2 sm:gap-6">
               {days.map((day) => {
-                const totalHeightPct = (day.total / maxValue) * 100;
-                const confirmedPct = (day.confirmed / day.total) * 100;
-                const cancelledPct = (day.cancelled / day.total) * 100;
+                const totalHeightPct = maxValue > 0 ? (day.total / maxValue) * 100 : 0;
+                const confirmedPct = day.total > 0 ? (day.confirmed / day.total) * 100 : 0;
+                const cancelledPct = day.total > 0 ? (day.cancelled / day.total) * 100 : 0;
 
                 const isHovered = activeDay?.date === day.date;
 
@@ -126,15 +134,19 @@ export function ModernDailyBarChart({
                       }`}
                     >
                       {/* Нижний сегмент: Подтверждены */}
-                      <div
-                        style={{ height: `${confirmedPct}%` }}
-                        className="flex items-center justify-center bg-gradient-to-t from-[#166534] to-[#1E7B3C] text-[11px] font-bold text-white transition-colors"
-                      >
-                        {day.confirmed}
-                      </div>
+                      {day.confirmed > 0 && (
+                        <div
+                          style={{ height: `${confirmedPct}%` }}
+                          className="flex items-center justify-center bg-gradient-to-t from-[#166534] to-[#1E7B3C] text-[11px] font-bold text-white transition-colors"
+                        >
+                          {day.confirmed}
+                        </div>
+                      )}
 
                       {/* Разделитель */}
-                      {day.cancelled > 0 && <div className="h-[1px] bg-white/30" />}
+                      {day.confirmed > 0 && day.cancelled > 0 && (
+                        <div className="h-[1px] bg-white/30" />
+                      )}
 
                       {/* Верхний сегмент: Отменены */}
                       {day.cancelled > 0 && (

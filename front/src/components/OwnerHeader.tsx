@@ -4,6 +4,7 @@ import { logoutAction } from '@/features/auth/actions';
 import { getCurrentUser } from '@/features/auth/session';
 import { fetchManagedRestaurant } from '@/features/restaurants/data';
 import { Link } from '@/i18n/navigation';
+import { BrandLogo } from './BrandLogo';
 import { LocaleSwitcher } from './LocaleSwitcher';
 
 export async function OwnerHeader() {
@@ -18,7 +19,7 @@ export async function OwnerHeader() {
     <header className="mx-auto mt-8 flex max-w-6xl items-center justify-between gap-4 rounded-full bg-white px-8 py-4 shadow-[0_0_40px_rgba(0,0,0,0.08)]">
       <div className="flex items-center gap-4">
         <Link href="/admin" className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-[#FDE7E0]" />
+          <BrandLogo size={40} />
           <span className="text-xl font-semibold">TableMint</span>
         </Link>
         <span aria-hidden className="hidden h-6 w-px bg-neutral-200 sm:block" />

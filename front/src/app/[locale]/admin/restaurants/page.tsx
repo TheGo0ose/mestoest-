@@ -35,10 +35,7 @@ export default async function ModeratorRestaurantsPage({
   const status = ['DRAFT', 'PUBLISHED', 'HIDDEN'].includes(one(sp.status)) ? one(sp.status) : '';
 
   const t = await getTranslations('moderator');
-  const [all, activeOwners] = await Promise.all([
-    listPlatformRestaurants(),
-    listActiveOwners(),
-  ]);
+  const [all, activeOwners] = await Promise.all([listPlatformRestaurants(), listActiveOwners()]);
 
   const counts = {
     draft: all.filter((r) => r.status === 'DRAFT').length,

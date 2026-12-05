@@ -7,14 +7,14 @@
 
 ## Стек технологий
 
-| Категория      | Технология                                                     | Версия       |
-| -------------- | -------------------------------------------------------------- | ------------ |
-| Фреймворк      | [Next.js](https://nextjs.org/) (App Router)                    | 16.4         |
-| UI             | [React](https://react.dev/)                                    | 19.3         |
-| Язык           | [TypeScript](https://www.typescriptlang.org/)                  | 5.x          |
-| Стили          | [Tailwind CSS](https://tailwindcss.com/) v4 (PostCSS)          | 4.3          |
-| Иконки         | [Lucide React](https://lucide.dev/)                            | 1.66+        |
-| i18n           | [next-intl](https://next-intl.dev/)                            | 4.14         |
+| Категория | Технология                                            | Версия |
+| --------- | ----------------------------------------------------- | ------ |
+| Фреймворк | [Next.js](https://nextjs.org/) (App Router)           | 16.4   |
+| UI        | [React](https://react.dev/)                           | 19.3   |
+| Язык      | [TypeScript](https://www.typescriptlang.org/)         | 5.x    |
+| Стили     | [Tailwind CSS](https://tailwindcss.com/) v4 (PostCSS) | 4.3    |
+| Иконки    | [Lucide React](https://lucide.dev/)                   | 1.66+  |
+| i18n      | [next-intl](https://next-intl.dev/)                   | 4.14   |
 
 ---
 
@@ -33,14 +33,14 @@ npm run dev
 
 ## Скрипты
 
-| Команда                | Описание                                         |
-| ---------------------- | ------------------------------------------------ |
-| `npm run dev`          | Запуск dev-сервера с HMR (`localhost:3000`)      |
-| `npm run build`        | Продакшн-сборка (`standalone` output)            |
-| `npm start`            | Запуск продакшн-сервера                          |
-| `npm run lint`         | ESLint — проверка кода                           |
-| `npm run typecheck`    | TypeScript — проверка типов без эмиссии          |
-| `npm run i18n:check`   | Проверка совпадения ключей `ru.json` и `en.json` |
+| Команда              | Описание                                         |
+| -------------------- | ------------------------------------------------ |
+| `npm run dev`        | Запуск dev-сервера с HMR (`localhost:3000`)      |
+| `npm run build`      | Продакшн-сборка (`standalone` output)            |
+| `npm start`          | Запуск продакшн-сервера                          |
+| `npm run lint`       | ESLint — проверка кода                           |
+| `npm run typecheck`  | TypeScript — проверка типов без эмиссии          |
+| `npm run i18n:check` | Проверка совпадения ключей `ru.json` и `en.json` |
 
 ---
 
