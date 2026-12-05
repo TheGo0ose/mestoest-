@@ -1,0 +1,10 @@
+# Python dependencies for QLoRA fine-tuning (GPU / CUDA / Google Colab)
+unsloth>=2025.3.0
+torch>=2.4.0
+transformers>=4.49.0
+datasets>=3.2.0
+trl>=0.15.0
+peft>=0.14.0
+accelerate>=1.3.0
+bitsandbytes>=0.45.0
+requests>=2.32.0

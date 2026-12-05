@@ -18,6 +18,7 @@ tags:
   - name: AdminContactRequests
   - name: AdminStats
   - name: AdminUsers
+  - name: Assistant
 
 paths:
   /auth/register:
@@ -226,6 +227,29 @@ paths:
           $ref: '#/components/responses/ValidationError'
         '422':
           $ref: '#/components/responses/ConsentRequiredError'
+        '429':
+          $ref: '#/components/responses/RateLimitedError'
+
+  /assistant/chat:
+    post:
+      tags: [Assistant]
+      operationId: chatWithAssistant
+      summary: Чат с ИИ-помощником по подбору ресторана (сканирование описаний, меню и свободных слотов)
+      x-access: [ANONYMOUS, CUSTOMER, OWNER, MODERATOR, BOT]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssistantChatRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssistantChatResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
         '429':
           $ref: '#/components/responses/RateLimitedError'
 
@@ -1463,6 +1487,68 @@ components:
         handledAt:
           type: string
           format: date-time
+
+    AssistantChatRequest:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          maxLength: 1000
+        date:
+          type: string
+          format: date
+        partySize:
+          type: integer
+          minimum: 1
+          maximum: 50
+        locale:
+          type: string
+        telegramUserId:
+          type: integer
+          format: int64
+
+    AssistantRecommendationDto:
+      type: object
+      required: [restaurantId, name, city, address, reason, availableSlots, restaurantUrl, bookingUrl]
+      properties:
+        restaurantId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        city:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+        tablesSummary:
+          type: string
+        reason:
+          type: string
+        availableSlots:
+          type: array
+          items:
+            type: string
+        restaurantUrl:
+          type: string
+        bookingUrl:
+          type: string
+
+    AssistantChatResponse:
+      type: object
+      required: [reply, provider, recommendations]
+      properties:
+        reply:
+          type: string
+        provider:
+          type: string
+          enum: [gemini, local, stub]
+        recommendations:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssistantRecommendationDto'
 
     BookingStatsDto:
       type: object

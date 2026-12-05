@@ -18,7 +18,8 @@ public class ChatSession {
         CONTACT_NAME,
         CONTACT_INFO,
         CONTACT_MESSAGE,
-        CONTACT_CONSENT
+        CONTACT_CONSENT,
+        AI_CHAT
     }
 
     private String locale;

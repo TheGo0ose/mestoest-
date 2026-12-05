@@ -297,6 +297,43 @@ class TableMintTelegramBotTest {
         assertTrue(bot.sentMessages.get(0).getText().contains("TM-ABCD2345"));
     }
 
+    @Test
+    @DisplayName("AI Concierge flow calls /assistant/chat and returns booking link and BOOK:<id> inline button")
+    void aiConciergeRecommendsVenueWithBookingLink() {
+        ChatSession session = sessionStore.getOrCreate(CHAT_ID);
+        session.setLocale("ru");
+        session.setLanguageSelected(true);
+
+        when(apiClient.chatWithAssistant(any(AssistantChatRequest.class), eq("ru")))
+                .thenReturn(new AssistantChatResponse(
+                        "Советую «Arzu» — свободные столики есть на 19:00.",
+                        "stub",
+                        List.of(new AssistantRecommendationDto(
+                                REST_ID,
+                                "Arzu",
+                                "Бишкек",
+                                "пр. Чуй, 110",
+                                "+996555000111",
+                                "4 стол. (до 6 гост. за столом): A1 (2 м.), B1 (4 м.)",
+                                "Уютный ресторан",
+                                List.of("19:00", "19:30"),
+                                "http://localhost:3000/ru/restaurants/" + REST_ID,
+                                "http://localhost:3000/ru/restaurants/" + REST_ID + "/book?date=2026-12-03&guests=2"
+                        ))
+                ));
+
+        bot.onUpdateReceived(callbackUpdate("AI_CHAT"));
+        assertEquals(ChatSession.Step.AI_CHAT, session.getStep());
+
+        bot.sentMessages.clear();
+        bot.onUpdateReceived(textUpdate("Хочу уютный ужин в Бишкеке"));
+        assertEquals(1, bot.sentMessages.size());
+        SendMessage reply = bot.sentMessages.get(0);
+        assertTrue(reply.getText().contains("Arzu"));
+        assertTrue(reply.getText().contains("/book?date=2026-12-03&guests=2"));
+        assertTrue(extractCallbackData(reply).contains("BOOK:" + REST_ID));
+    }
+
     private RestaurantDetailDto sampleRestaurant() {
         return new RestaurantDetailDto(
                 REST_ID,

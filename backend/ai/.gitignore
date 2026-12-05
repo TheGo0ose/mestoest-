@@ -1,0 +1,17 @@
+# Trained weights, adapters, and checkpoints (never commit large binary models)
+*.gguf
+*.bin
+*.safetensors
+*.pt
+outputs/
+checkpoints/
+lora_adapter/
+data/train.jsonl
+data/val.jsonl
+
+# Python virtual environments and cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env

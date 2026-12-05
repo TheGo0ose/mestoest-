@@ -147,6 +147,12 @@ public class TableMintTelegramBot extends TelegramLongPollingBot {
             showLanguagePicker(chatId, session);
             return;
         }
+        if (text.equalsIgnoreCase("/ai")) {
+            session.resetFlow();
+            session.setStep(Step.AI_CHAT);
+            sendText(chatId, msg(session, "bot.ai.prompt"), cancelInlineMarkup(session));
+            return;
+        }
         if (text.equalsIgnoreCase("/cancel") || text.equals(msg(session, "bot.btn.cancel"))) {
             session.resetFlow();
             sendRemoveReplyKeyboard(chatId, msg(session, "bot.cancelled"));
@@ -217,6 +223,10 @@ public class TableMintTelegramBot extends TelegramLongPollingBot {
                         .build();
                 sendText(chatId, msg(session, "bot.contact.askConsent", session.getRestaurantName()), markup);
             }
+            case AI_CHAT -> {
+                long telegramUserId = message.getFrom() != null ? message.getFrom().getId() : chatId;
+                handleAiChatMessage(chatId, telegramUserId, session, text);
+            }
             default -> {
                 if (!session.isLanguageSelected()) {
                     showLanguagePicker(chatId, session);
@@ -247,6 +257,10 @@ public class TableMintTelegramBot extends TelegramLongPollingBot {
         } else if (data.equals("MAIN_CONTACT")) {
             session.resetFlow();
             showRestaurants(chatId, session, "CONTACT:");
+        } else if (data.equals("AI_CHAT")) {
+            session.resetFlow();
+            session.setStep(Step.AI_CHAT);
+            sendText(chatId, msg(session, "bot.ai.prompt"), cancelInlineMarkup(session));
         } else if (data.equals("LANG_MENU")) {
             showLanguagePicker(chatId, session);
         } else if (data.startsWith("LANG:")) {
@@ -317,6 +331,7 @@ public class TableMintTelegramBot extends TelegramLongPollingBot {
 
     private void sendWelcome(long chatId, ChatSession session) {
         InlineKeyboardMarkup markup = InlineKeyboardMarkup.builder()
+                .keyboardRow(List.of(button(msg(session, "bot.btn.ai"), "AI_CHAT")))
                 .keyboardRow(List.of(button(msg(session, "bot.btn.menu"), "MAIN_MENUS")))
                 .keyboardRow(List.of(button(msg(session, "bot.btn.book"), "MAIN_BOOK")))
                 .keyboardRow(List.of(button(msg(session, "bot.btn.contact"), "MAIN_CONTACT")))
@@ -324,6 +339,59 @@ public class TableMintTelegramBot extends TelegramLongPollingBot {
                 .keyboardRow(List.of(button(msg(session, "bot.btn.lang"), "LANG_MENU")))
                 .build();
         sendText(chatId, msg(session, "bot.welcome"), markup);
+    }
+
+    private void handleAiChatMessage(long chatId, long telegramUserId, ChatSession session, String userQuery) {
+        AssistantChatResponse response = apiClient.chatWithAssistant(
+                new AssistantChatRequest(userQuery, null, null, session.getLocale(), telegramUserId),
+                session.getLocale()
+        );
+        if (response == null) {
+            sendText(chatId, msg(session, "bot.error.unavailable"), cancelInlineMarkup(session));
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder("🤖 ").append(response.reply());
+        List<List<InlineKeyboardButton>> rows = new ArrayList<>();
+
+        if (response.recommendations() != null && !response.recommendations().isEmpty()) {
+            sb.append("\n");
+            for (AssistantRecommendationDto rec : response.recommendations()) {
+                sb.append("\n🍽 ").append(rec.name());
+                if (rec.city() != null && !rec.city().isBlank()) {
+                    sb.append(" (").append(rec.city()).append(")");
+                }
+                if (rec.tablesSummary() != null && !rec.tablesSummary().isBlank()) {
+                    sb.append("\n🪑 ").append(rec.tablesSummary());
+                }
+                if (rec.availableSlots() != null && !rec.availableSlots().isEmpty()) {
+                    sb.append("\n🕒 ").append(msg(session, "bot.ai.slots", String.join(", ", rec.availableSlots())));
+                }
+                if (rec.bookingUrl() != null && !rec.bookingUrl().isBlank()) {
+                    sb.append("\n🔗 ").append(msg(session, "bot.ai.link", rec.bookingUrl()));
+                }
+                sb.append("\n");
+
+                List<InlineKeyboardButton> btnRow = new ArrayList<>();
+                btnRow.add(button(msg(session, "bot.btn.bookShort", rec.name()), "BOOK:" + rec.restaurantId()));
+                if (isPublicHttpsUrl(rec.bookingUrl())) {
+                    btnRow.add(InlineKeyboardButton.builder()
+                            .text(msg(session, "bot.btn.openLink"))
+                            .url(rec.bookingUrl())
+                            .build());
+                }
+                rows.add(btnRow);
+            }
+        }
+        rows.add(List.of(button(msg(session, "bot.btn.cancel"), "CANCEL")));
+        sendText(chatId, sb.toString(), new InlineKeyboardMarkup(rows));
+    }
+
+    private boolean isPublicHttpsUrl(String url) {
+        return url != null
+                && url.startsWith("https://")
+                && !url.contains("localhost")
+                && !url.contains("127.0.0.1");
     }
 
     private void sendHelp(long chatId, ChatSession session) {
