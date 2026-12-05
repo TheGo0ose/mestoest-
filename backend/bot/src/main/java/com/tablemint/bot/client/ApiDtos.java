@@ -122,4 +122,33 @@ public final class ApiDtos {
             String status,
             Instant createdAt
     ) {}
+
+    public record AssistantChatRequest(
+            String message,
+            String date,
+            Integer partySize,
+            String locale,
+            Long telegramUserId
+    ) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record AssistantRecommendationDto(
+            UUID restaurantId,
+            String name,
+            String city,
+            String address,
+            String phone,
+            String tablesSummary,
+            String reason,
+            List<String> availableSlots,
+            String restaurantUrl,
+            String bookingUrl
+    ) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record AssistantChatResponse(
+            String reply,
+            String provider,
+            List<AssistantRecommendationDto> recommendations
+    ) {}
 }

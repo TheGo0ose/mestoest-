@@ -96,6 +96,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/auth/register", "/auth/login", "/api/v1/auth/register", "/api/v1/auth/login").anonymous()
                         .requestMatchers(HttpMethod.GET, "/restaurants/**", "/api/v1/restaurants/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/restaurants/*/contact-requests", "/api/v1/restaurants/*/contact-requests").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/assistant/chat", "/api/v1/assistant/chat").permitAll()
                         .requestMatchers("/actuator/health", "/actuator/info").permitAll()
 
                         // Telegram Bot endpoints

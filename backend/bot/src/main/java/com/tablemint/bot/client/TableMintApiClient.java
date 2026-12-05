@@ -115,6 +115,21 @@ public class TableMintApiClient {
         }
     }
 
+    public AssistantChatResponse chatWithAssistant(AssistantChatRequest req, String locale) {
+        try {
+            return restClient.post()
+                    .uri("/assistant/chat")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .header(HttpHeaders.ACCEPT_LANGUAGE, normalizeLocale(locale))
+                    .headers(this::addBotAuthIfPresent)
+                    .body(req)
+                    .retrieve()
+                    .body(AssistantChatResponse.class);
+        } catch (RestClientResponseException ex) {
+            throw translateProblem(ex);
+        }
+    }
+
     private void addBotAuthIfPresent(HttpHeaders headers) {
         String token = properties.getBotServiceToken();
         if (token != null && !token.isBlank()) {

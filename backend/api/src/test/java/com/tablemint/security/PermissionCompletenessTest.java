@@ -1,5 +1,8 @@
 package com.tablemint.security;
 
+import com.tablemint.assistant.controller.AssistantController;
+import com.tablemint.assistant.service.AssistantService;
+import com.tablemint.assistant.service.AssistantService.AssistantChatResponse;
 import com.tablemint.auth.controller.AuthController;
 import com.tablemint.auth.service.AuthService;
 import com.tablemint.auth.service.AuthService.UserDto;
@@ -91,7 +94,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         MenuController.class,
         ContactRequestAdminController.class,
         StatsController.class,
-        UserAdminController.class
+        UserAdminController.class,
+        AssistantController.class
 })
 @Import({
         SecurityConfig.class,
@@ -120,6 +124,7 @@ class PermissionCompletenessTest {
     @MockitoBean private MenuService menuService;
     @MockitoBean private StatsService statsService;
     @MockitoBean private UserAdminService userAdminService;
+    @MockitoBean private AssistantService assistantService;
 
     record EndpointProbe(HttpMethod method, String uri, String jsonBody, Map<String, String> headers) {
         static EndpointProbe of(HttpMethod method, String uri, String jsonBody) {
@@ -209,6 +214,8 @@ class PermissionCompletenessTest {
         when(userAdminService.createOwner(any(), anyString()))
                 .thenReturn(new CreateOwnerResponse(sampleUser, "TempPass123!", "TempPass123!"));
         when(userAdminService.updateUserStatus(any(), any(), anyString())).thenReturn(sampleUser);
+        when(assistantService.chat(anyString(), any(), any(), anyString(), anyString()))
+                .thenReturn(new AssistantChatResponse("Recommended", "stub", List.of()));
     }
 
     @TestFactory
@@ -509,6 +516,10 @@ class PermissionCompletenessTest {
         m.put("updateUser", EndpointProbe.of(HttpMethod.PATCH, "/api/v1/admin/users/" + id,
                 """
                 {"status":"DISABLED"}
+                """));
+        m.put("chatWithAssistant", EndpointProbe.of(HttpMethod.POST, "/api/v1/assistant/chat",
+                """
+                {"message":"Recommend a restaurant in Bishkek","partySize":2,"locale":"ru"}
                 """));
 
         return m;

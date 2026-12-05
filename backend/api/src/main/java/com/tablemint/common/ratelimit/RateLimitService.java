@@ -22,6 +22,9 @@ public class RateLimitService {
     public static final int CONTACT_MAX_REQUESTS = 5;
     public static final Duration CONTACT_WINDOW = Duration.ofHours(1);
 
+    public static final int ASSISTANT_MAX_REQUESTS = 20;
+    public static final Duration ASSISTANT_WINDOW = Duration.ofMinutes(1);
+
     private final Clock clock;
     private final Map<String, Deque<Instant>> buckets = new ConcurrentHashMap<>();
 
@@ -49,6 +52,10 @@ public class RateLimitService {
 
     public void checkContactRateLimit(String key) {
         checkLimit("CONTACT:" + normalizeKey(key), CONTACT_MAX_REQUESTS, CONTACT_WINDOW);
+    }
+
+    public void checkAssistantRateLimit(String key) {
+        checkLimit("ASSISTANT:" + normalizeKey(key), ASSISTANT_MAX_REQUESTS, ASSISTANT_WINDOW);
     }
 
     public void checkLimit(String bucketKey, int maxRequests, Duration window) {

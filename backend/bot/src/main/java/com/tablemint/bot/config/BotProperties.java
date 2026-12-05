@@ -65,11 +65,21 @@ public class BotProperties {
         }
 
         public String getToken() {
-            return token;
+            if (token == null) return "";
+            String t = token.trim();
+            if (t.length() >= 2 && t.startsWith("<") && t.endsWith(">")) {
+                return t.substring(1, t.length() - 1).trim();
+            }
+            return t;
         }
 
         public void setToken(String token) {
-            this.token = token;
+            if (token != null && token.trim().length() >= 2 && token.trim().startsWith("<") && token.trim().endsWith(">")) {
+                String t = token.trim();
+                this.token = t.substring(1, t.length() - 1).trim();
+            } else {
+                this.token = token;
+            }
         }
 
         public String getUsername() {
