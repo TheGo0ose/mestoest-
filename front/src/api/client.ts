@@ -7,7 +7,7 @@ export const LEGACY_MOCK_COOKIE = 'tm_mock_session';
 const API_BASE_URL = (
   process.env.API_BASE_URL ??
   process.env.NEXT_PUBLIC_API_BASE_URL ??
-  'http://localhost:8080/api/v1'
+  'http://localhost:8081/api/v1'
 ).replace(/\/$/, '');
 
 type ApiMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -32,8 +32,8 @@ const fallbackError = (locale?: string): ApiProblem => ({
   code: 'SERVICE_UNAVAILABLE',
   title:
     locale === 'en'
-      ? 'Backend API is unavailable. Make sure backend/api is running on port 8080.'
-      : 'Сервер API недоступен. Убедитесь, что бэкенд запущен на порту 8080.',
+      ? `Backend API is unavailable (${API_BASE_URL}). Make sure backend/api is running.`
+      : `Сервер API недоступен (${API_BASE_URL}). Убедитесь, что backend/api запущен.`,
 });
 
 function extractCookieValue(setCookieHeaders: string[], name: string): string | null {

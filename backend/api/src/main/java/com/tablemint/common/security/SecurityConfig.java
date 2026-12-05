@@ -68,7 +68,7 @@ public class SecurityConfig {
                                 return false;
                             }
                             String uri = request.getRequestURI();
-                            if (uri.startsWith("/guest/") || uri.startsWith("/api/v1/guest/") || uri.startsWith("/actuator/")) {
+                            if (uri.startsWith("/guest/") || uri.startsWith("/api/v1/guest/") || uri.startsWith("/assistant/") || uri.startsWith("/api/v1/assistant/") || uri.startsWith("/actuator/")) {
                                 return false;
                             }
                             // Stateless Bearer token calls from Telegram Bot bypass cookie CSRF
