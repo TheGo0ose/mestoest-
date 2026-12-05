@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Restaurant } from '@/mocks/restaurants';
+import { RestaurantAssistantBot } from './RestaurantAssistantBot';
 import { RestaurantGrid } from './RestaurantGrid';
 
 export function RestaurantCatalog({ items }: { items: Restaurant[] }) {
@@ -32,7 +33,9 @@ export function RestaurantCatalog({ items }: { items: Restaurant[] }) {
           className="mt-8 w-full rounded-2xl bg-white px-5 py-4 shadow-sm outline-none focus:ring-2 focus:ring-orange-400"
         />
 
-        <p className="mt-6 rounded-2xl border border-[#FDE7E0] bg-[#FFF7F4] px-5 py-4 text-sm text-[#9A4A33]">
+        <RestaurantAssistantBot items={items} onApplySearch={setQuery} />
+
+        <p className="mt-4 rounded-2xl border border-[#FDE7E0] bg-[#FFF7F4] px-5 py-4 text-sm text-[#9A4A33]">
           {t('notice')}
         </p>
       </section>

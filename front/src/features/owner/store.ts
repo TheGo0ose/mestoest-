@@ -12,7 +12,14 @@ type ManagedRestaurantWire = {
   address: string;
   phone: string;
   hours?: OpeningHours[];
-  openingHours?: Array<{ dayOfWeek: number; opensAt: string; closesAt: string; day?: number; opens?: string; closes?: string }>;
+  openingHours?: Array<{
+    dayOfWeek: number;
+    opensAt: string;
+    closesAt: string;
+    day?: number;
+    opens?: string;
+    closes?: string;
+  }>;
 };
 
 type ManagedMenuWire = {
@@ -45,6 +52,45 @@ function emptyOwnerRestaurant(): OwnerRestaurant {
   };
 }
 
+function mapHours(wire: ManagedRestaurantWire): OpeningHours[] {
+  if (Array.isArray(wire.hours) && wire.hours.length > 0) {
+    return wire.hours;
+  }
+  return (wire.openingHours ?? []).map((h) => ({
+    day: h.day ?? h.dayOfWeek,
+    opens: h.opens ?? h.opensAt.slice(0, 5),
+    closes: h.closes ?? h.closesAt.slice(0, 5),
+  }));
+}
+
+function mapOwnerRestaurant(
+  wire: ManagedRestaurantWire,
+  tables: OwnerTable[] = [],
+  menu: MenuSection[] = [],
+): OwnerRestaurant {
+  return {
+    id: wire.id,
+    city: wire.city ?? 'Бишкек',
+    image: wire.image,
+    status: wire.status,
+    name: wire.name,
+    description: wire.description ?? '',
+    address: wire.address,
+    phone: wire.phone,
+    hours: mapHours(wire),
+    tables,
+    menu,
+  };
+}
+
+export async function getOwnerRestaurants(): Promise<OwnerRestaurant[]> {
+  const listRes = await apiFetch<ManagedRestaurantWire[]>('/admin/restaurants');
+  if (!listRes.ok || !Array.isArray(listRes.data)) {
+    return [];
+  }
+  return listRes.data.map((item) => mapOwnerRestaurant(item));
+}
+
 export async function getOwnerRestaurant(): Promise<OwnerRestaurant> {
   const listRes = await apiFetch<ManagedRestaurantWire[]>('/admin/restaurants');
   const first = listRes.ok && Array.isArray(listRes.data) ? listRes.data[0] : undefined;
@@ -56,14 +102,6 @@ export async function getOwnerRestaurant(): Promise<OwnerRestaurant> {
     apiFetch<OwnerTable[]>(`/admin/restaurants/${encodeURIComponent(first.id)}/tables`),
     apiFetch<ManagedMenuWire>(`/admin/restaurants/${encodeURIComponent(first.id)}/menu`),
   ]);
-
-  const hours: OpeningHours[] = Array.isArray(first.hours) && first.hours.length > 0
-    ? first.hours
-    : (first.openingHours ?? []).map((h) => ({
-        day: h.day ?? h.dayOfWeek,
-        opens: h.opens ?? h.opensAt.slice(0, 5),
-        closes: h.closes ?? h.closesAt.slice(0, 5),
-      }));
 
   const menu: MenuSection[] = (menuRes.data?.sections ?? []).map((sec) => ({
     id: sec.id,
@@ -77,19 +115,11 @@ export async function getOwnerRestaurant(): Promise<OwnerRestaurant> {
     })),
   }));
 
-  return {
-    id: first.id,
-    city: first.city ?? 'Бишкек',
-    image: first.image,
-    status: first.status,
-    name: first.name,
-    description: first.description ?? '',
-    address: first.address,
-    phone: first.phone,
-    hours,
-    tables: tablesRes.ok && Array.isArray(tablesRes.data) ? tablesRes.data : [],
+  return mapOwnerRestaurant(
+    first,
+    tablesRes.ok && Array.isArray(tablesRes.data) ? tablesRes.data : [],
     menu,
-  };
+  );
 }
 
 export function isMenuSaved(restaurant?: OwnerRestaurant): boolean {
