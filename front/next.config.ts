@@ -3,7 +3,7 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
-const apiOrigin = (process.env.API_ORIGIN ?? 'http://localhost:8080').replace(/\/$/, '');
+const apiOrigin = (process.env.API_ORIGIN ?? 'http://localhost:8081').replace(/\/$/, '');
 
 const nextConfig: NextConfig = {
   output: 'standalone',
