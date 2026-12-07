@@ -15,7 +15,10 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { Restaurant } from '@/mocks/restaurants';
+import type { AssistantChatResponse, AssistantRecommendation } from './assistantAction';
 import { buildAssistantReply } from './assistantReplies';
+
+type AssistantProvider = 'gemini' | 'local' | 'stub' | 'offline';
 
 type ChatMessage =
   | {
@@ -28,10 +31,33 @@ type ChatMessage =
       id: string;
       role: 'bot';
       paragraphs: string[];
-      recommendations: Restaurant[];
+      recommendations: AssistantRecommendation[];
+      provider?: AssistantProvider;
       suggestedSearch?: string;
       time: string;
     };
+
+function toBookingHref(restaurantId: string, bookingUrl?: string): string {
+  if (bookingUrl) {
+    try {
+      const u = new URL(bookingUrl);
+      return `/restaurants/${restaurantId}/book${u.search}`;
+    } catch {
+      // Fall back to base restaurant booking route
+    }
+  }
+  return `/restaurants/${restaurantId}/book`;
+}
+
+function mapOfflineRecommendations(restaurants: Restaurant[]): AssistantRecommendation[] {
+  return restaurants.map((r) => ({
+    restaurantId: r.id,
+    name: r.name,
+    city: r.city,
+    address: r.address,
+    phone: r.phone,
+  }));
+}
 
 function formatClock(locale: string): string {
   return new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'ru-RU', {
@@ -55,6 +81,7 @@ export function RestaurantAssistantBot({
   const [expanded, setExpanded] = useState(false);
   const [showPrompts, setShowPrompts] = useState(true);
   const [draft, setDraft] = useState('');
+  const [pending, setPending] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
 
   const streamRef = useRef<HTMLDivElement>(null);
@@ -70,44 +97,123 @@ export function RestaurantAssistantBot({
 
   useEffect(() => {
     const el = streamRef.current;
-    if (!el || messages.length === 0) return;
+    if (!el || (messages.length === 0 && !pending)) return;
     const frameId = requestAnimationFrame(() => {
       el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
     });
     return () => cancelAnimationFrame(frameId);
-  }, [messages]);
+  }, [messages, pending]);
 
-  function sendMessage(rawText: string) {
+  async function sendMessage(rawText: string) {
     const text = rawText.trim();
-    if (!text) return;
+    if (!text || pending) return;
 
-    const time = formatClock(locale);
     const userMsg: ChatMessage = {
       id: `u-${nextIdRef.current++}`,
       role: 'user',
       text,
-      time,
+      time: formatClock(locale),
     };
 
-    const reply = buildAssistantReply(text, items, locale);
-    const botMsg: ChatMessage = {
-      id: `b-${nextIdRef.current++}`,
-      role: 'bot',
-      paragraphs: reply.paragraphs,
-      recommendations: reply.recommendations,
-      suggestedSearch: reply.suggestedSearch,
-      time,
-    };
-
-    setMessages((prev) => [...prev, userMsg, botMsg]);
+    setMessages((prev) => [...prev, userMsg]);
     setDraft('');
+    setPending(true);
+
+    try {
+      const response = await fetch('/api/v1/assistant/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json, application/problem+json',
+          'Accept-Language': locale === 'en' ? 'en' : 'ru',
+        },
+        body: JSON.stringify({
+          message: text,
+          locale: locale === 'en' ? 'en' : 'ru',
+        }),
+      });
+
+      const payload = (await response.json().catch(() => null)) as
+        | (AssistantChatResponse & { code?: string; title?: string })
+        | null;
+      const time = formatClock(locale);
+
+      if (response.ok && payload && typeof payload.reply === 'string') {
+        const paragraphs = payload.reply
+          .split(/\n+/)
+          .map((p) => p.trim())
+          .filter(Boolean);
+        const provider: AssistantProvider =
+          payload.provider === 'gemini' || payload.provider === 'local'
+            ? payload.provider
+            : 'stub';
+        const recommendations = payload.recommendations ?? [];
+        const botMsg: ChatMessage = {
+          id: `b-${nextIdRef.current++}`,
+          role: 'bot',
+          paragraphs: paragraphs.length > 0 ? paragraphs : [payload.reply],
+          recommendations,
+          provider,
+          suggestedSearch: recommendations[0]?.name,
+          time,
+        };
+        setMessages((prev) => [...prev, botMsg]);
+      } else if (response.status >= 502) {
+        console.error('[TableMint Assistant] Backend unreachable:', response.status, payload);
+        const fallback = buildAssistantReply(text, items, locale);
+        const botMsg: ChatMessage = {
+          id: `b-${nextIdRef.current++}`,
+          role: 'bot',
+          paragraphs: [t('offlineFallback'), ...fallback.paragraphs],
+          recommendations: mapOfflineRecommendations(fallback.recommendations),
+          provider: 'offline',
+          suggestedSearch: fallback.suggestedSearch,
+          time,
+        };
+        setMessages((prev) => [...prev, botMsg]);
+      } else {
+        console.error('[TableMint Assistant] API error:', response.status, payload);
+        const botMsg: ChatMessage = {
+          id: `b-${nextIdRef.current++}`,
+          role: 'bot',
+          paragraphs: [payload?.title || t('errorReply')],
+          recommendations: [],
+          time,
+        };
+        setMessages((prev) => [...prev, botMsg]);
+      }
+    } catch (err) {
+      console.error('[TableMint Assistant] Request failed:', err);
+      const fallback = buildAssistantReply(text, items, locale);
+      const botMsg: ChatMessage = {
+        id: `b-${nextIdRef.current++}`,
+        role: 'bot',
+        paragraphs: [t('offlineFallback'), ...fallback.paragraphs],
+        recommendations: mapOfflineRecommendations(fallback.recommendations),
+        provider: 'offline',
+        suggestedSearch: fallback.suggestedSearch,
+        time: formatClock(locale),
+      };
+      setMessages((prev) => [...prev, botMsg]);
+    } finally {
+      setPending(false);
+    }
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      sendMessage(draft);
+      if (!pending) {
+        void sendMessage(draft);
+      }
     }
+  }
+
+  function providerLabel(provider?: AssistantProvider) {
+    if (provider === 'gemini') return t('providerGemini');
+    if (provider === 'local') return t('providerLocal');
+    if (provider === 'offline') return t('providerOffline');
+    return t('providerStub');
   }
 
   function resetChat() {
@@ -255,15 +361,36 @@ export function RestaurantAssistantBot({
                     </div>
 
                     {msg.recommendations.length > 0 && (
-                      <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                        {msg.recommendations.map((restaurant) => (
-                          <Link
-                            key={restaurant.id}
-                            href={`/restaurants/${restaurant.id}`}
-                            className="inline-flex items-center rounded-full border border-[#F8CFC2] bg-[#FFF7F4] px-3 py-1 text-xs font-medium text-[#9A4A33] transition hover:border-orange-400 hover:bg-[#FDE7E0]"
+                      <div className="mt-2.5 space-y-2">
+                        {msg.recommendations.map((rec) => (
+                          <div
+                            key={rec.restaurantId}
+                            className="rounded-2xl border border-[#F8CFC2] bg-[#FFF7F4] px-3.5 py-2.5 text-xs"
                           >
-                            {restaurant.name} · {restaurant.city}
-                          </Link>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <Link
+                                href={`/restaurants/${rec.restaurantId}`}
+                                className="font-semibold text-[#9A4A33] hover:underline"
+                              >
+                                {rec.name}
+                                {rec.city ? ` · ${rec.city}` : ''}
+                              </Link>
+                              <Link
+                                href={toBookingHref(rec.restaurantId, rec.bookingUrl)}
+                                className="inline-flex items-center rounded-full bg-orange-500 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-orange-600"
+                              >
+                                {t('bookAction')}
+                              </Link>
+                            </div>
+                            {rec.tablesSummary && (
+                              <p className="mt-1 text-[11px] text-neutral-600">{rec.tablesSummary}</p>
+                            )}
+                            {rec.availableSlots && rec.availableSlots.length > 0 && (
+                              <p className="mt-1 text-[11px] text-neutral-700">
+                                {t('slotsLabel')} {rec.availableSlots.slice(0, 5).join(', ')}
+                              </p>
+                            )}
+                          </div>
                         ))}
                         {msg.suggestedSearch && (
                           <button
@@ -277,10 +404,24 @@ export function RestaurantAssistantBot({
                       </div>
                     )}
 
-                    <p className="mt-2 text-xs text-neutral-500">{msg.time}</p>
+                    <p className="mt-2 text-xs text-neutral-500">
+                      {msg.time}
+                      {msg.provider ? ` · ${providerLabel(msg.provider)}` : ''}
+                    </p>
                   </div>
                 </div>
               ),
+            )}
+
+            {pending && (
+              <div className="flex items-start gap-3">
+                <Headset
+                  className="mt-0.5 h-5 w-5 shrink-0 animate-pulse text-orange-500"
+                  strokeWidth={1.65}
+                  aria-hidden
+                />
+                <div className="min-w-0 flex-1 text-[14px] text-neutral-500">{t('thinking')}</div>
+              </div>
             )}
           </div>
 
@@ -291,8 +432,9 @@ export function RestaurantAssistantBot({
                 <button
                   key={prompt}
                   type="button"
-                  onClick={() => sendMessage(prompt)}
-                  className="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 shadow-2xs transition hover:border-orange-300 hover:bg-[#FFF7F4] hover:text-orange-700"
+                  disabled={pending}
+                  onClick={() => void sendMessage(prompt)}
+                  className="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 shadow-2xs transition hover:border-orange-300 hover:bg-[#FFF7F4] hover:text-orange-700 disabled:opacity-50"
                 >
                   {prompt}
                 </button>
@@ -324,12 +466,12 @@ export function RestaurantAssistantBot({
               </button>
               <button
                 type="button"
-                onClick={() => sendMessage(draft)}
-                disabled={!canSend}
+                onClick={() => void sendMessage(draft)}
+                disabled={!canSend || pending}
                 aria-label={t('sendLabel')}
                 title={t('sendLabel')}
                 className={`flex h-8 w-8 items-center justify-center rounded-full transition ${
-                  canSend
+                  canSend && !pending
                     ? 'bg-orange-500 text-white shadow-xs hover:bg-orange-600'
                     : 'bg-neutral-200 text-neutral-500'
                 }`}
