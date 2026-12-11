@@ -76,7 +76,7 @@ export async function ReadinessChecklist({
                 >
                   {done ? t('stepDone') : t('stepTodo')}
                 </span>
-                <ChevronRight className="h-4 w-4 shrink-0 text-neutral-400" aria-hidden />
+                <ChevronRight className="h-4 w-4 shrink-0 text-neutral-500" aria-hidden />
               </Link>
             </li>
           );

@@ -29,7 +29,7 @@ export function BookingSummary({
   ];
 
   return (
-    <section aria-labelledby="summary-title" className="rounded-3xl bg-white p-8 shadow-sm">
+    <section aria-labelledby="summary-title" className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
       <h2 id="summary-title" className="text-xl font-semibold">
         {t('summaryTitle')}
       </h2>

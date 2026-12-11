@@ -24,7 +24,7 @@ export function ModernDailyBarChart({
   const yTicks = [step * 4, step * 3, step * 2, step, 0];
 
   return (
-    <section className="rounded-3xl bg-white p-8 shadow-sm">
+    <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
       {/* Шапка графика с легендой */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="text-xl font-semibold text-neutral-900">{t('chartTitle')}</h2>
@@ -69,7 +69,7 @@ export function ModernDailyBarChart({
               </span>
             </div>
           ) : (
-            <div className="flex items-center text-xs text-neutral-400">
+            <div className="flex items-center text-xs text-neutral-500">
               <span>{t('chartFootnote', { total: totalBookings })}</span>
             </div>
           )}
@@ -77,7 +77,7 @@ export function ModernDailyBarChart({
 
         <div className="relative mt-4 flex">
           {/* Y-ось с метками шкалы */}
-          <div className="flex h-64 flex-col justify-between pr-3 text-right text-xs text-neutral-400 select-none">
+          <div className="flex h-64 flex-col justify-between pr-3 text-right text-xs text-neutral-500 select-none">
             {yTicks.map((tick) => (
               <span key={tick} className="leading-none">
                 {tick}
@@ -129,7 +129,7 @@ export function ModernDailyBarChart({
                     {/* Сам составной столбец */}
                     <div
                       style={{ height: `${totalHeightPct}%` }}
-                      className={`flex w-9 flex-col-reverse overflow-hidden rounded-2xl shadow-sm transition-all duration-200 sm:w-14 ${
+                      className={`flex w-7 flex-col-reverse overflow-hidden rounded-2xl shadow-sm transition-all duration-200 sm:w-14 ${
                         isHovered ? 'ring-2 ring-neutral-400 ring-offset-2' : ''
                       }`}
                     >

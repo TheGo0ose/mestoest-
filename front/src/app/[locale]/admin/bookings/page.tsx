@@ -14,6 +14,7 @@ import {
   nowMs,
   todayInRestaurantZone,
 } from '@/lib/time';
+import { pageTitle } from '@/lib/pageTitle';
 
 type SearchParams = {
   date?: string | string[];
@@ -24,6 +25,8 @@ type SearchParams = {
 const one = (v: string | string[] | undefined) => (typeof v === 'string' ? v : '');
 
 const COLUMNS = 'md:grid-cols-[150px_1.3fr_110px_100px_150px_1fr]';
+
+export const generateMetadata = pageTitle('cabinetBookings');
 
 export default async function OwnerBookingsPage({
   params,
@@ -103,7 +106,7 @@ export default async function OwnerBookingsPage({
         />
       </div>
 
-      <section className="mt-6 rounded-3xl bg-white p-8 shadow-sm">
+      <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         <h2 className="text-xl font-semibold">
           {isToday ? t('todayTitle') : tw('dayTitle', { date: formatDateOnly(date, locale) })}
         </h2>
@@ -174,7 +177,7 @@ export default async function OwnerBookingsPage({
                     </span>
                     <div className="text-xs">
                       {b.status !== 'CONFIRMED' ? (
-                        <span className="text-neutral-400">—</span>
+                        <span className="text-neutral-500">—</span>
                       ) : started ? (
                         <span className="text-neutral-500">{t('actionStarted')}</span>
                       ) : (

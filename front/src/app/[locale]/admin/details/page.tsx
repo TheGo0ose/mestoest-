@@ -5,6 +5,9 @@ import { OwnerShell } from '@/features/owner/OwnerShell';
 import { getReadiness } from '@/features/owner/readiness';
 import { fetchManagedRestaurant } from '@/features/restaurants/data';
 import { redirect } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('details');
 
 export default async function DetailsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

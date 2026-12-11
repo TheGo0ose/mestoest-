@@ -9,7 +9,7 @@ export function RestaurantAside({ restaurant }: { restaurant: Restaurant }) {
         <Image src={restaurant.image} alt="" fill sizes="320px" className="object-cover" />
       )}
 
-      <div className="relative m-4 rounded-3xl border border-white/60 bg-white/40 p-5 backdrop-blur-xl">
+      <div className="relative m-4 rounded-3xl border border-white/60 bg-white/85 p-5 backdrop-blur-xl">
         <p className="flex items-center gap-1 text-sm font-medium text-orange-500">
           <MapPin className="h-4 w-4" aria-hidden />
           {restaurant.city}

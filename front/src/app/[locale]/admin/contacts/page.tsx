@@ -9,6 +9,7 @@ import { listContactRequests } from '@/features/contact/store';
 import { fetchManagedRestaurant } from '@/features/restaurants/data';
 import { Link, redirect } from '@/i18n/navigation';
 import { formatFullDateTime, formatShortDateTime } from '@/lib/time';
+import { pageTitle } from '@/lib/pageTitle';
 
 type SearchParams = {
   tab?: string | string[];
@@ -18,6 +19,8 @@ type SearchParams = {
 
 const one = (v: string | string[] | undefined) => (typeof v === 'string' ? v : '');
 const time = (iso: string) => new Date(iso).getTime();
+
+export const generateMetadata = pageTitle('contacts');
 
 export default async function OwnerContactsPage({
   params,
@@ -72,7 +75,7 @@ export default async function OwnerContactsPage({
       <h1 className="mt-5 text-4xl font-bold">{t('contactsTitle')}</h1>
       <p className="mt-3 text-neutral-500">{t('contactsSubtitle')}</p>
 
-      <section className="mt-6 rounded-3xl bg-white p-8 shadow-sm">
+      <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         <ContactFilters restaurantName={restaurant.name} tab={tab} source={source} />
 
         <nav className="mt-6 flex gap-3" aria-label={t('contactsTitle')}>
@@ -97,7 +100,7 @@ export default async function OwnerContactsPage({
       </section>
 
       {list.length === 0 || !selected ? (
-        <p className="mt-6 rounded-3xl bg-white p-8 text-center text-neutral-500 shadow-sm">
+        <p className="mt-6 rounded-3xl bg-white p-5 text-center text-neutral-500 shadow-sm sm:p-8">
           {tab === 'handled' ? tw('emptyHandled') : tw('emptyNew')}
         </p>
       ) : (
@@ -138,7 +141,7 @@ export default async function OwnerContactsPage({
           </div>
 
           <div>
-            <article className="rounded-3xl bg-white p-8 shadow-sm">
+            <article className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <h2 className="text-2xl font-bold">{headline(selected.message)}</h2>
                 <span

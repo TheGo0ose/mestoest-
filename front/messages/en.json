@@ -1,5 +1,58 @@
 {
+  "account": {
+    "greeting": "Hello, {name}!",
+    "subtitle": "Your bookings and account details in one place.",
+    "statsLabel": "Bookings summary",
+    "statUpcoming": "Upcoming",
+    "statVisited": "Past",
+    "statCancelled": "Cancelled",
+    "nextTitle": "Next booking",
+    "allBookings": "All bookings",
+    "manageBooking": "Manage booking",
+    "profileTitle": "My details",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "phoneEmpty": "Not provided",
+    "passwordTitle": "Change password",
+    "currentPassword": "Current password",
+    "passwordChanged": "Password changed."
+  },
+  "meta": {
+    "account": "My account",
+    "default": "TableMint — table booking",
+    "description": "Online table booking at restaurants across Kyrgyzstan.",
+    "notFound": "Page not found",
+    "bookings": "My bookings",
+    "booking": "Booking",
+    "bookingSuccess": "Booking confirmed",
+    "about": "About",
+    "login": "Sign in",
+    "register": "Sign up",
+    "book": "Choose a time",
+    "confirm": "Confirm booking",
+    "contact": "Contact the restaurant",
+    "cabinet": "Cabinet",
+    "statistics": "Statistics",
+    "guide": "Common states",
+    "tables": "Tables",
+    "password": "Change password",
+    "cabinetBookings": "Bookings",
+    "restaurants": "Restaurants",
+    "contacts": "Contact requests",
+    "details": "Restaurant details",
+    "users": "Users",
+    "createOwner": "New owner",
+    "menu": "Menu",
+    "hours": "Opening hours"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The address may be mistyped, or the page has been removed.",
+    "back": "Back to catalog"
+  },
   "nav": {
+    "account": "Account: {name}",
     "catalog": "Catalog",
     "myBookings": "My bookings",
     "about": "About",
@@ -118,7 +171,12 @@
     "d7": "Sunday"
   },
   "footer": {
-    "back": "Back to catalog"
+    "account": "My account",
+    "tagline": "Online table booking at restaurants across Kyrgyzstan.",
+    "guestsTitle": "For guests",
+    "ownersTitle": "For restaurants",
+    "cabinetLogin": "Cabinet sign-in",
+    "note": "Student project · restaurant data is for demo only"
   },
   "auth": {
     "loginTitle": "Sign in to TableMint",

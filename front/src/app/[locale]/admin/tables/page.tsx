@@ -5,6 +5,9 @@ import { TablesForm } from '@/features/owner/TablesForm';
 import { getReadiness } from '@/features/owner/readiness';
 import { fetchManagedRestaurant } from '@/features/restaurants/data';
 import { redirect } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('tables');
 
 export default async function TablesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

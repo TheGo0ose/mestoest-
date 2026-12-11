@@ -8,12 +8,15 @@ import { getPlatformStats } from '@/features/moderator/stats';
 import { StatsFilters } from '@/features/moderator/StatsFilters';
 import { StatsSourcesTable } from '@/features/moderator/StatsSourcesTable';
 import { redirect } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
 
 type SearchParams = {
   restaurant?: string | string[];
 };
 
 const one = (v: string | string[] | undefined) => (typeof v === 'string' ? v : '');
+
+export const generateMetadata = pageTitle('statistics');
 
 export default async function ModeratorStatsPage({
   params,
@@ -58,7 +61,7 @@ export default async function ModeratorStatsPage({
         <section className="rounded-3xl bg-white p-6 shadow-sm">
           <p className="text-sm text-neutral-500">{t('metricTotal')}</p>
           <p className="mt-2 text-4xl font-bold text-neutral-900">{stats.totalBookings}</p>
-          <p className="mt-2 text-xs text-neutral-400">
+          <p className="mt-2 text-xs text-neutral-500">
             {t('metricTotalHint', {
               confirmed: stats.confirmedBookings,
               cancelled: stats.cancelledBookings,
@@ -70,14 +73,14 @@ export default async function ModeratorStatsPage({
         <section className="rounded-3xl bg-white p-6 shadow-sm">
           <p className="text-sm text-neutral-500">{t('metricCovers')}</p>
           <p className="mt-2 text-4xl font-bold text-neutral-900">{stats.covers}</p>
-          <p className="mt-2 text-xs text-neutral-400">{t('metricCoversHint')}</p>
+          <p className="mt-2 text-xs text-neutral-500">{t('metricCoversHint')}</p>
         </section>
 
         {/* Карточка 3: Отменены */}
         <section className="rounded-3xl bg-white p-6 shadow-sm">
           <p className="text-sm text-neutral-500">{t('metricCancelled')}</p>
           <p className="mt-2 text-4xl font-bold text-neutral-900">{stats.cancelledBookings}</p>
-          <p className="mt-2 text-xs text-neutral-400">
+          <p className="mt-2 text-xs text-neutral-500">
             {t('metricCancelledHint', { rate: stats.cancellationRate })}
           </p>
         </section>
@@ -106,7 +109,7 @@ export default async function ModeratorStatsPage({
 
       {/* Информационный блок */}
       <div className="mt-6 flex items-start gap-3 rounded-2xl bg-neutral-50 p-4">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" aria-hidden />
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" aria-hidden />
         <div className="text-xs">
           <p className="font-semibold text-neutral-800">{t('statsInfoTitle')}</p>
           <p className="mt-0.5 text-neutral-500">

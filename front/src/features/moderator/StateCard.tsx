@@ -18,12 +18,12 @@ export function StateCard({
     <section className="rounded-3xl border border-neutral-100 bg-white p-6 shadow-sm sm:p-7">
       {/* Шапка: категория/код слева, круглая иконка справа */}
       <div className="flex items-start justify-between gap-4">
-        <span className="text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">
+        <span className="text-[11px] font-semibold tracking-wider text-neutral-500 uppercase">
           {label}
         </span>
         <div
           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-            iconClassName ?? 'bg-[#FDE7E0] text-[#E55B3C]'
+            iconClassName ?? 'bg-[#FDE7E0] text-orange-600'
           }`}
         >
           <Icon className="h-4 w-4" aria-hidden />
@@ -46,7 +46,7 @@ export function StateAlert({
 }) {
   return (
     <div className="flex items-start gap-2.5 rounded-2xl border border-[#FDE0D7] bg-[#FFF4EE] p-3 text-xs text-[#9B381E] sm:p-3.5">
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#E55B3C]" aria-hidden />
+      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" aria-hidden />
       <div className="leading-relaxed">{children}</div>
     </div>
   );
@@ -62,7 +62,7 @@ export function StateNeutralAlert({
 }) {
   return (
     <div className="flex items-start gap-2.5 rounded-2xl border border-neutral-200/70 bg-neutral-50 p-3 text-xs text-neutral-700 sm:p-3.5">
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" aria-hidden />
+      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" aria-hidden />
       <div className="leading-relaxed">{children}</div>
     </div>
   );
@@ -115,7 +115,7 @@ export function StateDisabledButton({ children }: { children: ReactNode }) {
     <button
       type="button"
       disabled
-      className="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100 px-5 py-2.5 text-xs font-semibold text-neutral-400"
+      className="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100 px-5 py-2.5 text-xs font-semibold text-neutral-500"
     >
       {children}
     </button>

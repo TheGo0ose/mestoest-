@@ -1,4 +1,4 @@
-import { LogOut } from 'lucide-react';
+import { LogOut, UserRound } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { logoutAction } from '@/features/auth/actions';
 import { getCurrentUser } from '@/features/auth/session';
@@ -12,13 +12,14 @@ export async function SiteHeader() {
   const user = await getCurrentUser();
 
   return (
-    <header className="mx-auto mt-8 flex max-w-6xl items-center justify-between rounded-full bg-white px-8 py-4 shadow-[0_0_40px_rgba(0,0,0,0.08)]">
-      <Link href="/" className="flex items-center gap-3">
+    <header className="mx-auto mt-4 flex w-[calc(100%-2rem)] max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-3 rounded-3xl bg-white px-3 py-4 shadow-[0_0_40px_rgba(0,0,0,0.08)] sm:mt-8 sm:px-8 lg:flex-nowrap lg:rounded-full">
+      <Link href="/" className="flex items-center gap-2 sm:gap-3">
         <BrandLogo size={40} />
-        <span className="text-xl font-semibold">TableMint</span>
+        <span className="text-lg font-semibold max-[374px]:sr-only sm:text-xl">TableMint</span>
       </Link>
 
-      <nav className="flex items-center gap-2 text-sm">
+      {/* На узких экранах меню переносится на вторую строку */}
+      <nav className="order-last flex w-full flex-wrap items-center justify-center gap-1 text-sm whitespace-nowrap sm:gap-2 lg:order-none lg:w-auto">
         <NavLink href="/" match={['/', '/restaurants']}>
           {t('catalog')}
         </NavLink>
@@ -37,13 +38,19 @@ export async function SiteHeader() {
         </NavLink>
       </nav>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1 sm:gap-3">
         <LocaleSwitcher />
         {user ? (
           <>
-            <span className="max-w-[10rem] truncate rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-white">
-              {user.displayName}
-            </span>
+            {/* Имя ведёт в кабинет; на телефоне вместо имени иконка */}
+            <Link
+              href={user.role === 'CUSTOMER' ? '/account' : '/admin'}
+              aria-label={t('account', { name: user.displayName })}
+              className="flex h-9 max-w-[10rem] min-w-9 items-center justify-center rounded-full bg-orange-500 text-sm font-semibold text-white hover:bg-orange-600 sm:px-5"
+            >
+              <UserRound className="h-4 w-4 sm:hidden" aria-hidden />
+              <span className="hidden truncate sm:block">{user.displayName}</span>
+            </Link>
             <form action={logoutAction}>
               <button
                 type="submit"

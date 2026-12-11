@@ -25,7 +25,7 @@ export async function PublishCard({
   const published = restaurant.status === 'PUBLISHED';
 
   return (
-    <section id="publication" className="scroll-mt-6 rounded-3xl bg-white p-8 shadow-sm">
+    <section id="publication" className="scroll-mt-6 rounded-3xl bg-white p-5 shadow-sm sm:p-8">
       <h2 className="text-2xl font-bold">{t('publicationTitle')}</h2>
       <p className="mt-3 text-sm text-neutral-500">
         {published ? t('publicationLive') : t('publicationIntro')}

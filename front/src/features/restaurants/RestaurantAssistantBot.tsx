@@ -128,7 +128,7 @@ export function RestaurantAssistantBot({
           <Headset className="h-4 w-4 text-orange-500" strokeWidth={1.75} aria-hidden />
           <span>{t('openButton')}</span>
         </span>
-        <ChevronUp className="h-4 w-4 text-neutral-400" aria-hidden />
+        <ChevronUp className="h-4 w-4 text-neutral-500" aria-hidden />
       </button>
     );
   }
@@ -144,7 +144,7 @@ export function RestaurantAssistantBot({
     >
       {/* Верхняя панель управления в стиле примера */}
       <div className="flex items-center justify-between px-4 pt-3 pb-2">
-        <span className="text-xs font-medium text-neutral-400">{collapsed ? t('title') : ''}</span>
+        <span className="text-xs font-medium text-neutral-500">{collapsed ? t('title') : ''}</span>
         <div className="flex items-center gap-1">
           <button
             type="button"
@@ -238,7 +238,7 @@ export function RestaurantAssistantBot({
                   <div className="max-w-[85%] rounded-2xl bg-neutral-100 px-4 py-2.5 text-[14px] leading-relaxed text-neutral-900">
                     {msg.text}
                   </div>
-                  <span className="mt-1 text-[11px] text-neutral-400">{msg.time}</span>
+                  <span className="mt-1 text-[11px] text-neutral-500">{msg.time}</span>
                 </div>
               ) : (
                 <div key={msg.id} className="flex items-start gap-3">

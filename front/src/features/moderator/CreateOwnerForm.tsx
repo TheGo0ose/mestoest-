@@ -64,7 +64,7 @@ export function CreateOwnerForm({ locale }: { locale: string }) {
   if (result) {
     return (
       <div className="space-y-6">
-        <section className="rounded-3xl bg-white p-8 shadow-sm">
+        <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
           {/* Заголовок результата */}
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold text-neutral-900">{t('resultTitle')}</h2>
@@ -92,7 +92,7 @@ export function CreateOwnerForm({ locale }: { locale: string }) {
           {/* Данные для входа */}
           <div className="mt-6 space-y-4">
             <div className="rounded-2xl border border-neutral-100 bg-neutral-50 p-4">
-              <p className="text-[11px] font-semibold tracking-wide text-neutral-400 uppercase">
+              <p className="text-[11px] font-semibold tracking-wide text-neutral-500 uppercase">
                 {t('resultEmailLabel')}
               </p>
               <p className="mt-1 text-base font-semibold text-neutral-900">{result.user.email}</p>
@@ -100,7 +100,7 @@ export function CreateOwnerForm({ locale }: { locale: string }) {
 
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-neutral-100 bg-neutral-50 p-4">
               <div>
-                <p className="text-[11px] font-semibold tracking-wide text-neutral-400 uppercase">
+                <p className="text-[11px] font-semibold tracking-wide text-neutral-500 uppercase">
                   {t('resultPasswordLabel')}
                 </p>
                 <p className="mt-1 font-mono text-2xl font-bold tracking-wider text-neutral-900">
@@ -159,7 +159,7 @@ export function CreateOwnerForm({ locale }: { locale: string }) {
           </div>
         </section>
 
-        <p className="text-xs text-neutral-400">{t('resultFictional')}</p>
+        <p className="text-xs text-neutral-500">{t('resultFictional')}</p>
       </div>
     );
   }
@@ -167,7 +167,7 @@ export function CreateOwnerForm({ locale }: { locale: string }) {
   // ─── Форма до отправки ─────────────────────────────────────
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <section className="rounded-3xl bg-white p-8 shadow-sm">
+      <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         {/* Заголовок формы */}
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-semibold text-neutral-900">{t('formTitle')}</h2>
@@ -259,7 +259,7 @@ export function CreateOwnerForm({ locale }: { locale: string }) {
                 {t('localeEn')}
               </button>
             </div>
-            <p className="mt-1.5 text-xs text-neutral-400">{t('localeHint')}</p>
+            <p className="mt-1.5 text-xs text-neutral-500">{t('localeHint')}</p>
           </div>
         </div>
 
@@ -269,12 +269,12 @@ export function CreateOwnerForm({ locale }: { locale: string }) {
             <p className="text-sm font-semibold text-neutral-900">{t('lockedRole')}</p>
             <p className="mt-0.5 text-xs text-neutral-500">{t('lockedRoleHint')}</p>
           </div>
-          <Lock className="h-4 w-4 text-neutral-400" aria-hidden />
+          <Lock className="h-4 w-4 text-neutral-500" aria-hidden />
         </div>
 
         {/* Информация о создании пароля */}
         <div className="mt-6 flex items-start gap-3 rounded-2xl bg-neutral-50 p-4">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" aria-hidden />
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" aria-hidden />
           <div className="text-xs">
             <p className="font-semibold text-neutral-800">{t('passwordSystemInfo')}</p>
             <p className="mt-0.5 text-neutral-500">{t('passwordSystemHint')}</p>

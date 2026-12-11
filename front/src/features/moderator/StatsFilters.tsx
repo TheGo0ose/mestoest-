@@ -22,7 +22,7 @@ export function StatsFilters({
   }
 
   return (
-    <section className="rounded-3xl bg-white p-8 shadow-sm">
+    <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
       <div className="grid gap-6 sm:grid-cols-2">
         <SelectField
           id="stats-date-range"

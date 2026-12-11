@@ -4,6 +4,9 @@ import { ChangePasswordForm } from '@/features/auth/ChangePasswordForm';
 import { requireStaff } from '@/features/auth/guard';
 import { fetchManagedRestaurant } from '@/features/restaurants/data';
 import { redirect } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('password');
 
 export default async function FirstLoginPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -30,7 +33,7 @@ export default async function FirstLoginPage({ params }: { params: Promise<{ loc
               className="object-cover"
             />
           )}
-          <div className="absolute inset-x-4 bottom-4 rounded-3xl border border-white/60 bg-white/40 p-6 backdrop-blur-xl">
+          <div className="absolute inset-x-4 bottom-4 rounded-3xl border border-white/60 bg-white/85 p-6 backdrop-blur-xl">
             <p className="text-xs font-semibold tracking-wide text-orange-500 uppercase">
               {t('yourRestaurant')}
             </p>

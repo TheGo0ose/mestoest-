@@ -3,13 +3,18 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BackgroundDecor } from '@/components/BackgroundDecor';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { getCurrentUser } from '@/features/auth/session';
 import { Link } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('about');
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
 
   const t = await getTranslations('about');
+  const user = await getCurrentUser();
 
   return (
     <>
@@ -33,7 +38,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         {/* ─── Stats Numbers ─────────────────────────────── */}
         <section className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-3xl border border-neutral-100 bg-white p-7 text-center shadow-sm">
-            <span className="text-4xl font-extrabold text-[#E55B3C] sm:text-5xl">
+            <span className="text-4xl font-extrabold text-orange-600 sm:text-5xl">
               {t('statOverlapsValue')}
             </span>
             <p className="mt-2 text-xs font-semibold text-neutral-500 sm:text-sm">
@@ -68,8 +73,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             {/* Карточка 1: Для гостей */}
-            <div className="rounded-3xl border border-neutral-100 bg-white p-8 shadow-sm transition hover:shadow-md">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FDE7E0] text-[#E55B3C]">
+            <div className="rounded-3xl border border-neutral-100 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-8">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FDE7E0] text-orange-600">
                 <UtensilsCrossed className="h-6 w-6" aria-hidden />
               </div>
               <h3 className="mt-5 text-xl font-bold text-neutral-900">{t('featureGuestsTitle')}</h3>
@@ -79,7 +84,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </div>
 
             {/* Карточка 2: Без наложений */}
-            <div className="rounded-3xl border border-neutral-100 bg-white p-8 shadow-sm transition hover:shadow-md">
+            <div className="rounded-3xl border border-neutral-100 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-8">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F4EA] text-[#1E7B3C]">
                 <ShieldCheck className="h-6 w-6" aria-hidden />
               </div>
@@ -92,7 +97,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </div>
 
             {/* Карточка 3: Для рестораторов */}
-            <div className="rounded-3xl border border-neutral-100 bg-white p-8 shadow-sm transition hover:shadow-md">
+            <div className="rounded-3xl border border-neutral-100 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-8">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-600">
                 <Store className="h-6 w-6" aria-hidden />
               </div>
@@ -103,7 +108,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </div>
 
             {/* Карточка 4: Telegram-бот */}
-            <div className="rounded-3xl border border-neutral-100 bg-white p-8 shadow-sm transition hover:shadow-md">
+            <div className="rounded-3xl border border-neutral-100 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-8">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
                 <Bot className="h-6 w-6" aria-hidden />
               </div>
@@ -123,7 +128,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
             {/* Step 1 */}
             <div className="relative flex flex-col">
-              <span className="text-3xl font-extrabold text-orange-400 sm:text-4xl">
+              <span className="text-3xl font-extrabold text-orange-500 sm:text-4xl">
                 {t('step1Num')}
               </span>
               <h3 className="mt-3 text-lg font-bold text-neutral-900">{t('step1Title')}</h3>
@@ -134,7 +139,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
             {/* Step 2 */}
             <div className="relative flex flex-col">
-              <span className="text-3xl font-extrabold text-orange-400 sm:text-4xl">
+              <span className="text-3xl font-extrabold text-orange-500 sm:text-4xl">
                 {t('step2Num')}
               </span>
               <h3 className="mt-3 text-lg font-bold text-neutral-900">{t('step2Title')}</h3>
@@ -145,7 +150,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
             {/* Step 3 */}
             <div className="relative flex flex-col">
-              <span className="text-3xl font-extrabold text-orange-400 sm:text-4xl">
+              <span className="text-3xl font-extrabold text-orange-500 sm:text-4xl">
                 {t('step3Num')}
               </span>
               <h3 className="mt-3 text-lg font-bold text-neutral-900">{t('step3Title')}</h3>
@@ -170,12 +175,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               {t('ctaCatalog')}
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-2 rounded-full border border-neutral-700 bg-neutral-800 px-6 py-3 text-sm font-semibold text-neutral-200 transition hover:bg-neutral-700"
-            >
-              {t('ctaCabinet')}
-            </Link>
+            {/* Клиенту кабинет недоступен (404), поэтому кнопку ему не показываем */}
+            {user?.role !== 'CUSTOMER' && (
+              <Link
+                href="/admin"
+                className="inline-flex items-center gap-2 rounded-full border border-neutral-700 bg-neutral-800 px-6 py-3 text-sm font-semibold text-neutral-200 transition hover:bg-neutral-700"
+              >
+                {t('ctaCabinet')}
+              </Link>
+            )}
           </div>
         </section>
       </main>

@@ -1,5 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { requireUser } from '@/features/auth/guard';
 import { StatusBadge } from '@/features/booking/StatusBadge';
@@ -7,6 +8,9 @@ import { isModifiable, listBookings } from '@/features/booking/store';
 import { fetchRestaurant } from '@/features/restaurants/data';
 import { Link } from '@/i18n/navigation';
 import { formatDate, formatTime } from '@/lib/time';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('bookings');
 
 export default async function BookingsPage({
   params,
@@ -56,8 +60,8 @@ export default async function BookingsPage({
         <h1 className="mt-6 text-3xl font-bold">{t('title')}</h1>
         <p className="mt-1 text-sm text-neutral-500">{t('subtitle')}</p>
 
-        <section className="mt-6 max-w-3xl rounded-3xl bg-white p-8 shadow-sm">
-          <nav className="flex gap-3" aria-label={t('title')}>
+        <section className="mt-6 max-w-3xl rounded-3xl bg-white p-5 shadow-sm sm:p-8">
+          <nav className="flex flex-wrap gap-3" aria-label={t('title')}>
             <Link
               href="/bookings"
               aria-current={tab === 'upcoming' ? 'page' : undefined}
@@ -104,7 +108,7 @@ export default async function BookingsPage({
                       {t('guestsCount', { count: b.partySize })} · {b.reference}
                     </p>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <StatusBadge status={b.status} />
                     {isModifiable(b) && (
                       <Link
@@ -124,6 +128,7 @@ export default async function BookingsPage({
           )}
         </section>
       </main>
+      <SiteFooter />
     </>
   );
 }

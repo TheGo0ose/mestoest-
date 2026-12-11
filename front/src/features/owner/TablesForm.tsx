@@ -24,18 +24,16 @@ function Toggle({
   return (
     <label className="flex cursor-pointer items-center gap-2 text-sm">
       <span
-        role="switch"
-        aria-checked={checked}
-        onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus-within:ring-2 focus-within:ring-orange-400 ${
           checked ? 'bg-orange-500' : 'bg-neutral-300'
         }`}
       >
         <input
           type="checkbox"
+          role="switch"
           className="sr-only"
           checked={checked}
-          onChange={() => onChange(!checked)}
+          onChange={(e) => onChange(e.target.checked)}
         />
         <span
           className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${
@@ -43,7 +41,7 @@ function Toggle({
           }`}
         />
       </span>
-      <span className={checked ? 'font-semibold text-neutral-900' : 'text-neutral-400'}>
+      <span className={checked ? 'font-semibold text-neutral-900' : 'text-neutral-500'}>
         {label}
       </span>
     </label>
@@ -105,8 +103,8 @@ export function TablesForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-6">
       {/* Имеющиеся столики */}
-      <section className="rounded-3xl bg-white p-8 shadow-sm">
-        <div className="flex items-start justify-between gap-4">
+      <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold">{t('existingTablesTitle')}</h2>
             {activeTables.length > 0 && (
@@ -127,7 +125,7 @@ export function TablesForm({
 
         {/* Заголовок колонок */}
         {tables.length > 0 && (
-          <div className="mt-6 hidden grid-cols-[1fr_140px_200px_80px] gap-4 border-b border-neutral-100 pb-2 text-xs font-semibold tracking-wide text-neutral-400 uppercase sm:grid">
+          <div className="mt-6 hidden grid-cols-[1fr_140px_200px_80px] gap-4 border-b border-neutral-100 pb-2 text-xs font-semibold tracking-wide text-neutral-500 uppercase sm:grid">
             <span>{t('colLabel')}</span>
             <span>{t('colSeats')}</span>
             <span>{t('colActive')}</span>
@@ -170,19 +168,22 @@ export function TablesForm({
         </div>
 
         {tables.length > 0 && (
-          <p className="mt-4 text-xs text-neutral-400">{t('tableLabelHint')}</p>
+          <p className="mt-4 text-xs text-neutral-500">{t('tableLabelHint')}</p>
         )}
       </section>
 
       {/* Добавить столики пакетом */}
-      <section className="rounded-3xl bg-white p-8 shadow-sm">
+      <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         <h2 className="text-xl font-semibold">{t('bulkTitle')}</h2>
         <p className="mt-1 text-sm text-neutral-500">{t('bulkSubtitle')}</p>
 
         <div className="mt-6 grid gap-6 sm:grid-cols-3">
           <div className="space-y-1">
-            <label className="text-sm font-medium text-neutral-700">{t('bulkCount')}</label>
+            <label htmlFor="bulkCount" className="text-sm font-medium text-neutral-700">
+              {t('bulkCount')}
+            </label>
             <input
+              id="bulkCount"
               type="number"
               min={1}
               max={50}
@@ -192,8 +193,11 @@ export function TablesForm({
             />
           </div>
           <div className="space-y-1">
-            <label className="text-sm font-medium text-neutral-700">{t('bulkSeats')}</label>
+            <label htmlFor="bulkSeats" className="text-sm font-medium text-neutral-700">
+              {t('bulkSeats')}
+            </label>
             <input
+              id="bulkSeats"
               type="number"
               min={1}
               max={50}
@@ -201,11 +205,14 @@ export function TablesForm({
               onChange={(e) => setBulkSeats(Math.max(1, Number(e.target.value)))}
               className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm"
             />
-            <p className="text-xs text-neutral-400">{t('bulkSeatsHint')}</p>
+            <p className="text-xs text-neutral-500">{t('bulkSeatsHint')}</p>
           </div>
           <div className="space-y-1">
-            <label className="text-sm font-medium text-neutral-700">{t('bulkPrefix')}</label>
+            <label htmlFor="bulkPrefix" className="text-sm font-medium text-neutral-700">
+              {t('bulkPrefix')}
+            </label>
             <input
+              id="bulkPrefix"
               type="text"
               value={bulkPrefix}
               maxLength={30}
@@ -221,7 +228,7 @@ export function TablesForm({
             <p className="font-semibold">
               {t('bulkPreviewLabel', { from: bulkFrom, to: bulkTo, seats: bulkSeats })}
             </p>
-            <p className="text-xs text-neutral-400">{t('bulkPreviewSub', { count: bulkCount })}</p>
+            <p className="text-xs text-neutral-500">{t('bulkPreviewSub', { count: bulkCount })}</p>
           </div>
           <button
             type="button"

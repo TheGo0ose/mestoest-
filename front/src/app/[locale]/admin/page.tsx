@@ -9,6 +9,9 @@ import { RestaurantStatusBadge } from '@/features/owner/RestaurantStatusBadge';
 import { SECTION_META } from '@/features/owner/sections';
 import { fetchManagedRestaurant } from '@/features/restaurants/data';
 import { Link, redirect } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('cabinet');
 
 export default async function AdminHomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -23,7 +26,7 @@ export default async function AdminHomePage({ params }: { params: Promise<{ loca
   if (user.role !== 'OWNER') {
     const to = await getTranslations('owner');
     return (
-      <section className="rounded-3xl bg-white p-8 shadow-sm">
+      <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         <h1 className="text-3xl font-bold">{to('dashboardTitle')}</h1>
         <p className="mt-2 text-neutral-500">{to('dashboardNext')}</p>
       </section>
@@ -71,7 +74,7 @@ export default async function AdminHomePage({ params }: { params: Promise<{ loca
       <h1 className="mt-5 text-4xl font-bold">{title}</h1>
       <p className="mt-3 text-neutral-500">{subtitle}</p>
 
-      <section className="mt-6 rounded-3xl bg-white p-8 shadow-sm">
+      <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold">

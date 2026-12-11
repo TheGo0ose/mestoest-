@@ -22,7 +22,7 @@ export function StatsSourcesTable({
   const tg = sources.find((s) => s.source === 'TELEGRAM');
 
   return (
-    <section className="rounded-3xl bg-white p-8 shadow-sm">
+    <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
       <h2 className="text-xl font-semibold text-neutral-900">{t('sourcesTitle')}</h2>
 
       {/* Горизонтальная шкала распределения источников */}
@@ -39,9 +39,9 @@ export function StatsSourcesTable({
 
       {/* Таблица источников */}
       <div className="mt-8 overflow-x-auto">
-        <table className="w-full text-left text-sm">
+        <table className="w-full min-w-[560px] text-left text-sm">
           <thead>
-            <tr className="border-b border-neutral-100 text-xs font-medium tracking-wide text-neutral-400 uppercase">
+            <tr className="border-b border-neutral-100 text-xs font-medium tracking-wide text-neutral-500 uppercase">
               <th className="pb-3 font-semibold">{t('colSource')}</th>
               <th className="pb-3 text-right font-semibold">{t('colTotal')}</th>
               <th className="pb-3 text-right font-semibold">{t('colConfirmed')}</th>

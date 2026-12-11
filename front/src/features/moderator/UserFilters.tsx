@@ -34,7 +34,7 @@ export function UserFilters({ q, role, status }: { q: string; role: string; stat
   }, [searchTerm, q, role, status, router]);
 
   return (
-    <section className="rounded-3xl bg-white p-8 shadow-sm">
+    <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
       <div className="space-y-4">
         <div>
           <label htmlFor="user-search" className="text-sm font-semibold text-neutral-800">

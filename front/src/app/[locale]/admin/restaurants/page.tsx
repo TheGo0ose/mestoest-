@@ -5,6 +5,7 @@ import { ModeratorShell } from '@/features/moderator/ModeratorShell';
 import { listActiveOwners, listPlatformRestaurants } from '@/features/moderator/moderatorStore';
 import { RestaurantFilters } from '@/features/moderator/RestaurantFilters';
 import { redirect } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
 
 type SearchParams = {
   q?: string | string[];
@@ -14,6 +15,8 @@ type SearchParams = {
 const one = (v: string | string[] | undefined) => (typeof v === 'string' ? v : '');
 
 const COLUMNS = 'md:grid-cols-[1.5fr_1.2fr_1fr]';
+
+export const generateMetadata = pageTitle('restaurants');
 
 export default async function ModeratorRestaurantsPage({
   params,
@@ -85,7 +88,7 @@ export default async function ModeratorRestaurantsPage({
       </div>
 
       {/* Таблица всех ресторанов */}
-      <section className="mt-6 rounded-3xl bg-white p-8 shadow-sm">
+      <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         <h2 className="text-xl font-semibold text-neutral-900">{t('allRestaurants')}</h2>
 
         {shown.length === 0 ? (
@@ -147,7 +150,7 @@ export default async function ModeratorRestaurantsPage({
       </div>
 
       {/* Примечание */}
-      <p className="mt-6 text-xs text-neutral-400">{t('restaurantsFictional')}</p>
+      <p className="mt-6 text-xs text-neutral-500">{t('restaurantsFictional')}</p>
     </ModeratorShell>
   );
 }

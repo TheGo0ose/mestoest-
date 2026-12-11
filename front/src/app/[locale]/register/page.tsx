@@ -4,6 +4,9 @@ import { RegisterForm } from '@/features/auth/RegisterForm';
 import { getCurrentUser } from '@/features/auth/session';
 import { redirect } from '@/i18n/navigation';
 import { landingPath } from '@/features/auth/guard';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('register');
 
 export default async function RegisterPage({
   params,

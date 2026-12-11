@@ -14,7 +14,6 @@ export function BackgroundDecor() {
             alt=""
             width={540}
             height={540}
-            unoptimized
             priority
             className="h-auto w-[360px] opacity-90 drop-shadow-md select-none sm:w-[440px] lg:w-[500px]"
           />
@@ -27,7 +26,6 @@ export function BackgroundDecor() {
             alt=""
             width={280}
             height={400}
-            unoptimized
             className="h-auto w-[180px] opacity-80 drop-shadow-md select-none lg:w-[220px]"
           />
         </div>

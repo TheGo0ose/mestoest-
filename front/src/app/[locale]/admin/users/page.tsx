@@ -6,6 +6,7 @@ import { listPlatformUsers } from '@/features/moderator/moderatorStore';
 import { UserFilters } from '@/features/moderator/UserFilters';
 import { UserToggleButton } from '@/features/moderator/UserToggleButton';
 import { Link, redirect } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
 
 type SearchParams = {
   q?: string | string[];
@@ -16,6 +17,8 @@ type SearchParams = {
 const one = (v: string | string[] | undefined) => (typeof v === 'string' ? v : '');
 
 const COLUMNS = 'md:grid-cols-[1.5fr_1fr_1fr_1fr]';
+
+export const generateMetadata = pageTitle('users');
 
 export default async function ModeratorUsersPage({
   params,
@@ -92,7 +95,7 @@ export default async function ModeratorUsersPage({
       </div>
 
       {/* Таблица пользователей */}
-      <section className="mt-6 rounded-3xl bg-white p-8 shadow-sm">
+      <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         <h2 className="text-xl font-semibold text-neutral-900">{t('usersTitle')}</h2>
 
         {shown.length === 0 ? (
@@ -155,7 +158,7 @@ export default async function ModeratorUsersPage({
 
                     <div className="text-xs">
                       {isSelf ? (
-                        <span className="text-neutral-400">{t('actionUnavailable')}</span>
+                        <span className="text-neutral-500">{t('actionUnavailable')}</span>
                       ) : (
                         <UserToggleButton
                           userId={u.id}
@@ -179,7 +182,7 @@ export default async function ModeratorUsersPage({
 
       {/* Информационный блок */}
       <div className="mt-6 flex items-start gap-3 rounded-2xl bg-neutral-50 p-4">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" aria-hidden />
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" aria-hidden />
         <div className="text-xs text-neutral-600">
           <p className="font-semibold text-neutral-800">{t('cannotDisableSelf')}</p>
           <p className="mt-0.5 text-neutral-500">{t('disableWarning')}</p>
@@ -187,7 +190,7 @@ export default async function ModeratorUsersPage({
       </div>
 
       {/* Примечание */}
-      <p className="mt-4 text-xs text-neutral-400">{t('fictionalNote')}</p>
+      <p className="mt-4 text-xs text-neutral-500">{t('fictionalNote')}</p>
     </ModeratorShell>
   );
 }

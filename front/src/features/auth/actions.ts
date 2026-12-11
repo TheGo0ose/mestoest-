@@ -175,7 +175,10 @@ export async function changePasswordAction(
     };
   }
 
-  redirect({ href: '/admin', locale });
+  redirect({
+    href: user.role === 'CUSTOMER' ? '/account?password=changed#password' : '/admin',
+    locale,
+  });
   return { problem: null, values: {} };
 }
 

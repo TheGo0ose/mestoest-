@@ -62,17 +62,17 @@ export function HoursForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-6">
       {/* Карточка расписания */}
-      <section className="rounded-3xl bg-white p-8 shadow-sm">
+      <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         <h2 className="text-xl font-semibold">{t('hoursWeekTitle')}</h2>
         <p className="mt-1 text-sm text-neutral-500">{t('hoursWeekHint')}</p>
 
         {/* Строка «Копировать часы» */}
-        <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-neutral-50 px-4 py-3">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-neutral-50 px-4 py-3">
           <div className="flex items-center gap-3 text-sm">
             <Copy className="h-4 w-4 text-orange-500" aria-hidden />
             <div>
               <p className="font-semibold">{t('copyFrom')}</p>
-              <p className="text-xs text-neutral-400">{t('copyFromHint')}</p>
+              <p className="text-xs text-neutral-500">{t('copyFromHint')}</p>
             </div>
           </div>
           <button
@@ -85,7 +85,7 @@ export function HoursForm({
         </div>
 
         {/* Заголовок таблицы */}
-        <div className="mt-6 hidden grid-cols-[180px_160px_1fr_1fr_48px] gap-4 border-b border-neutral-100 pb-2 text-xs font-semibold tracking-wide text-neutral-400 uppercase sm:grid">
+        <div className="mt-6 hidden grid-cols-[110px_140px_minmax(0,1fr)_minmax(0,1fr)_36px] gap-4 border-b border-neutral-100 pb-2 text-xs font-semibold tracking-wide text-neutral-500 uppercase sm:grid">
           <span>{t('colDay')}</span>
           <span>{t('colWorkday')}</span>
           <span>{t('colOpens')}</span>
@@ -98,7 +98,7 @@ export function HoursForm({
           {rows.map((row, idx) => (
             <div
               key={row.day}
-              className="grid items-center gap-4 py-4 sm:grid-cols-[180px_160px_1fr_1fr_48px]"
+              className="grid items-center gap-4 py-4 sm:grid-cols-[110px_140px_minmax(0,1fr)_minmax(0,1fr)_36px]"
             >
               {/* День */}
               <span className="font-medium">{t(DAY_KEYS[idx]!)}</span>
@@ -106,18 +106,16 @@ export function HoursForm({
               {/* Toggle рабочий/выходной */}
               <label className="flex cursor-pointer items-center gap-2 text-sm">
                 <span
-                  role="switch"
-                  aria-checked={row.open}
-                  onClick={() => setRow(row.day, { open: !row.open })}
                   className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus-within:ring-2 focus-within:ring-orange-400 ${
                     row.open ? 'bg-orange-500' : 'bg-neutral-300'
                   }`}
                 >
                   <input
                     type="checkbox"
+                    role="switch"
                     className="sr-only"
                     checked={row.open}
-                    onChange={() => setRow(row.day, { open: !row.open })}
+                    onChange={(e) => setRow(row.day, { open: e.target.checked })}
                   />
                   <span
                     className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${
@@ -125,7 +123,7 @@ export function HoursForm({
                     }`}
                   />
                 </span>
-                <span className={row.open ? 'font-semibold text-neutral-900' : 'text-neutral-400'}>
+                <span className={row.open ? 'font-semibold text-neutral-900' : 'text-neutral-500'}>
                   {row.open ? t('workday') : t('dayoff')}
                 </span>
               </label>
@@ -159,7 +157,7 @@ export function HoursForm({
                 onClick={() => copyRowToAll(row)}
                 className="flex h-9 w-9 items-center justify-center rounded-xl hover:bg-neutral-100"
               >
-                <Copy className="h-4 w-4 text-neutral-400" aria-hidden />
+                <Copy className="h-4 w-4 text-neutral-500" aria-hidden />
                 <span className="sr-only">{t('copyRow')}</span>
               </button>
             </div>

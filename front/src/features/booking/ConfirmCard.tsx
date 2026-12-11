@@ -82,7 +82,7 @@ export function ConfirmCard({
   ];
 
   return (
-    <section className="rounded-3xl bg-white p-8 shadow-sm">
+    <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
       <h2 className="text-xl font-semibold">{restaurantName}</h2>
 
       <dl className="mt-4 divide-y divide-neutral-100">

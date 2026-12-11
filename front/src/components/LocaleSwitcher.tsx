@@ -44,7 +44,8 @@ export function LocaleSwitcher() {
   const handleSelect = (code: string) => {
     setIsOpen(false);
     if (code !== locale) {
-      router.replace(pathname, { locale: code });
+      // Сохраняем параметры адреса (дату, время, вкладку), иначе они теряются при смене языка
+      router.replace(`${pathname}${window.location.search}`, { locale: code });
     }
   };
 
@@ -59,12 +60,12 @@ export function LocaleSwitcher() {
         className="group inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-neutral-700 shadow-xs transition hover:border-neutral-300 hover:bg-neutral-50 focus:ring-2 focus:ring-orange-400 focus:ring-offset-1 focus:outline-none"
       >
         <Globe
-          className="h-3.5 w-3.5 text-neutral-400 transition-colors group-hover:text-orange-500"
+          className="h-3.5 w-3.5 text-neutral-500 transition-colors group-hover:text-orange-500"
           aria-hidden
         />
         <span>{currentShort}</span>
         <ChevronDown
-          className={`h-3 w-3 text-neutral-400 transition-transform duration-200 ${
+          className={`h-3 w-3 text-neutral-500 transition-transform duration-200 ${
             isOpen ? 'rotate-180 text-orange-500' : ''
           }`}
           aria-hidden
@@ -91,15 +92,15 @@ export function LocaleSwitcher() {
                 onClick={() => handleSelect(code)}
                 className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs transition ${
                   isSelected
-                    ? 'bg-[#FDE7E0]/70 font-semibold text-[#E55B3C]'
+                    ? 'bg-[#FDE7E0]/70 font-semibold text-orange-600'
                     : 'text-neutral-700 hover:bg-neutral-50'
                 }`}
               >
                 <span className="flex items-center gap-2">
                   <span>{title}</span>
-                  <span className="text-[10px] text-neutral-400">({badge})</span>
+                  <span className="text-[10px] text-neutral-500">({badge})</span>
                 </span>
-                {isSelected && <Check className="h-3.5 w-3.5 text-[#E55B3C]" aria-hidden />}
+                {isSelected && <Check className="h-3.5 w-3.5 text-orange-600" aria-hidden />}
               </button>
             );
           })}

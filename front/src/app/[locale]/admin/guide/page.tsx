@@ -23,6 +23,9 @@ import {
   StateOutlineButton,
 } from '@/features/moderator/StateCard';
 import { redirect } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('guide');
 
 export default async function StatesGuidePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -39,7 +42,7 @@ export default async function StatesGuidePage({ params }: { params: Promise<{ lo
     <div className="pb-12">
       {/* Шапка страницы: бейдж/хлебные крошки, H1 и подзаголовок */}
       <div>
-        <p className="text-xs font-semibold tracking-wider text-[#E55B3C] uppercase">
+        <p className="text-xs font-semibold tracking-wider text-orange-600 uppercase">
           {t('label')}
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
@@ -149,7 +152,7 @@ export default async function StatesGuidePage({ params }: { params: Promise<{ lo
                 value="••••••••••••"
                 className="mt-1 w-full rounded-2xl border border-[#E55B3C] bg-white px-4 py-2.5 text-sm tracking-widest text-neutral-800 outline-none"
               />
-              <p className="mt-1 text-xs text-[#E55B3C]">{t('validationCurrentError')}</p>
+              <p className="mt-1 text-xs text-orange-600">{t('validationCurrentError')}</p>
             </div>
 
             <div>
@@ -162,7 +165,7 @@ export default async function StatesGuidePage({ params }: { params: Promise<{ lo
                 value="••••••"
                 className="mt-1 w-full rounded-2xl border border-[#E55B3C] bg-white px-4 py-2.5 text-sm tracking-widest text-neutral-800 outline-none"
               />
-              <p className="mt-1 text-xs text-[#E55B3C]">{t('validationNewHint')}</p>
+              <p className="mt-1 text-xs text-orange-600">{t('validationNewHint')}</p>
             </div>
           </div>
 
@@ -201,7 +204,7 @@ export default async function StatesGuidePage({ params }: { params: Promise<{ lo
 
           <div className="mt-3 rounded-2xl border border-[#FDE0D7] bg-[#FFF4EE] p-3 text-xs text-[#9B381E] sm:p-3.5">
             <div className="flex items-start gap-2.5">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E55B3C]" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" />
               <div>
                 <p className="font-semibold">{t('cancelBookingAlertTitle')}</p>
                 <p className="mt-0.5">{t('cancelBookingAlertText')}</p>
@@ -227,7 +230,7 @@ export default async function StatesGuidePage({ params }: { params: Promise<{ lo
 
           <div className="mt-3 rounded-2xl border border-[#FDE0D7] bg-[#FFF4EE] p-3 text-xs text-[#9B381E] sm:p-3.5">
             <div className="flex items-start gap-2.5">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E55B3C]" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" />
               <div>
                 <p className="font-semibold">{t('disableUserAlertTitle')}</p>
                 <p className="mt-0.5">{t('disableUserAlertText')}</p>
@@ -284,11 +287,11 @@ export default async function StatesGuidePage({ params }: { params: Promise<{ lo
           </p>
         </div>
 
-        <p className="mt-3 text-[11px] text-neutral-400">{t('successNote')}</p>
+        <p className="mt-3 text-[11px] text-neutral-500">{t('successNote')}</p>
       </div>
 
       {/* Футер */}
-      <p className="mt-8 text-xs text-neutral-400">{t('footerNote')}</p>
+      <p className="mt-8 text-xs text-neutral-500">{t('footerNote')}</p>
     </div>
   );
 }

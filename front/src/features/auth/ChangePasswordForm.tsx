@@ -10,8 +10,14 @@ import type { AuthState } from './types';
 
 const initialState: AuthState = { problem: null, values: {} };
 
-export function ChangePasswordForm() {
+// first-login: обязательная смена временного пароля (A1), account: кабинет гостя
+export function ChangePasswordForm({
+  variant = 'first-login',
+}: {
+  variant?: 'first-login' | 'account';
+}) {
   const t = useTranslations('owner');
+  const ta = useTranslations('account');
   const [state, formAction, pending] = useActionState(changePasswordAction, initialState);
   const errors = state.problem?.fieldErrors ?? {};
 
@@ -22,7 +28,7 @@ export function ChangePasswordForm() {
       <PasswordField
         id="current-password"
         name="currentPassword"
-        label={t('currentPassword')}
+        label={variant === 'account' ? ta('currentPassword') : t('currentPassword')}
         autoComplete="current-password"
         error={errors.currentPassword}
       />
@@ -50,10 +56,12 @@ export function ChangePasswordForm() {
         {pending ? t('savingPassword') : t('savePassword')}
       </button>
 
-      <p className="flex items-start gap-3 rounded-2xl bg-white p-4 text-sm text-neutral-500 shadow-sm">
-        <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-        {t('limitedAccess')}
-      </p>
+      {variant === 'first-login' && (
+        <p className="flex items-start gap-3 rounded-2xl bg-white p-4 text-sm text-neutral-500 shadow-sm">
+          <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          {t('limitedAccess')}
+        </p>
+      )}
     </form>
   );
 }

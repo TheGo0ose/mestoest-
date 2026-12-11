@@ -3,6 +3,9 @@ import { requireStaff } from '@/features/auth/guard';
 import { CreateOwnerForm } from '@/features/moderator/CreateOwnerForm';
 import { ModeratorShell } from '@/features/moderator/ModeratorShell';
 import { Link, redirect } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('createOwner');
 
 export default async function ModeratorCreateOwnerPage({
   params,

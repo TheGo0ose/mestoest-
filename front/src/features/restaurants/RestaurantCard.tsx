@@ -8,7 +8,7 @@ export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
   const t = useTranslations('catalog');
 
   return (
-    <article className="rounded-3xl bg-white p-3 shadow-sm">
+    <article className="flex h-full flex-col rounded-3xl bg-white p-3 shadow-sm">
       <div className="relative h-40 overflow-hidden rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50">
         {restaurant.image && (
           <Image
@@ -25,14 +25,18 @@ export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
         </span>
       </div>
 
-      <div className="flex items-end justify-between gap-3 p-3">
+      <div className="flex grow flex-col gap-4 p-3">
         <div className="min-w-0">
-          <h3 className="line-clamp-2 text-lg font-bold">{restaurant.name}</h3>
-          <p className="line-clamp-2 text-sm text-neutral-500">{restaurant.description}</p>
+          <h3 className="text-lg font-bold">
+            <Link href={`/restaurants/${restaurant.id}`} className="hover:text-orange-600">
+              {restaurant.name}
+            </Link>
+          </h3>
+          <p className="mt-1 text-sm text-neutral-500">{restaurant.description}</p>
         </div>
         <Link
           href={`/restaurants/${restaurant.id}`}
-          className="shrink-0 rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-white hover:bg-orange-600"
+          className="mt-auto rounded-full bg-orange-500 px-5 py-2 text-center text-sm font-semibold text-white hover:bg-orange-600"
         >
           {t('book')}
         </Link>

@@ -29,7 +29,7 @@ export function DetailsForm({
 
   return (
     <form action={formAction} noValidate className="mt-6 space-y-6">
-      <section className="rounded-3xl bg-white p-8 shadow-sm">
+      <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         <h2 className="text-xl font-semibold">{t('mainInfo')}</h2>
 
         <div className="mt-6 space-y-6">
@@ -81,7 +81,7 @@ export function DetailsForm({
         </div>
       </section>
 
-      <section className="rounded-3xl bg-white p-8 shadow-sm">
+      <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         <h2 className="text-xl font-semibold">{t('regionTitle')}</h2>
         <p className="mt-2 text-sm text-neutral-500">{t('regionIntro')}</p>
 

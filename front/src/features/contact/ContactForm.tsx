@@ -28,7 +28,7 @@ export function ContactForm({
     return (
       <section
         aria-live="polite"
-        className="max-w-3xl rounded-3xl bg-white p-8 text-center shadow-sm"
+        className="max-w-3xl rounded-3xl bg-white p-5 text-center shadow-sm sm:p-8"
       >
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E6F4EA] text-[#1E7B3C]">
           <CircleCheck className="h-6 w-6" aria-hidden />
@@ -54,7 +54,7 @@ export function ContactForm({
   }
 
   return (
-    <section className="max-w-3xl rounded-3xl bg-white p-8 shadow-sm">
+    <section className="max-w-3xl rounded-3xl bg-white p-5 shadow-sm sm:p-8">
       <form action={formAction} noValidate className="space-y-6">
         <input type="hidden" name="restaurantId" value={restaurantId} />
 

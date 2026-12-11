@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { requireUser } from '@/features/auth/guard';
 import { BookingActions } from '@/features/booking/BookingActions';
@@ -10,6 +11,9 @@ import { getBooking, isModifiable } from '@/features/booking/store';
 import { fetchRestaurant } from '@/features/restaurants/data';
 import { Link } from '@/i18n/navigation';
 import { formatDate, formatTime } from '@/lib/time';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('booking');
 
 export default async function BookingDetailPage({
   params,
@@ -49,7 +53,7 @@ export default async function BookingDetailPage({
             <ArrowLeft className="h-4 w-4" aria-hidden />
             {t('title')}
           </Link>
-          <span className="text-neutral-400">/</span>
+          <span className="text-neutral-500">/</span>
           <span className="text-neutral-500">{booking.reference}</span>
         </nav>
 
@@ -59,7 +63,7 @@ export default async function BookingDetailPage({
         </p>
 
         <div className="mt-6 max-w-xl space-y-4">
-          <section className="rounded-3xl bg-white p-8 shadow-sm">
+          <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <p className="rounded-2xl bg-[#FFE3DB] px-8 py-3 text-2xl font-bold tracking-wide text-orange-500">
                 {booking.reference}
@@ -71,7 +75,7 @@ export default async function BookingDetailPage({
             </div>
           </section>
 
-          <section className="rounded-3xl bg-white p-8 shadow-sm">
+          <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
             <h2 className="text-lg font-semibold">{t('manageTitle')}</h2>
             <div className="mt-4">
               <BookingActions
@@ -88,6 +92,7 @@ export default async function BookingDetailPage({
           </section>
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

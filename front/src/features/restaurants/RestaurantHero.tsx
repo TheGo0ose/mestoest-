@@ -21,7 +21,7 @@ export function RestaurantHero({ restaurant }: { restaurant: Restaurant }) {
       )}
 
       {/* «матовое стекло» */}
-      <div className="relative grid w-full gap-8 rounded-[28px] border border-white/60 bg-white/40 p-8 backdrop-blur-xl lg:grid-cols-[1fr_360px]">
+      <div className="relative grid w-full gap-8 rounded-[28px] border border-white/60 bg-white/85 p-8 backdrop-blur-xl lg:grid-cols-[1fr_360px]">
         <div>
           <p className="flex items-center gap-1 text-sm font-medium text-orange-500">
             <MapPin className="h-4 w-4" aria-hidden />

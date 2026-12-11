@@ -1,6 +1,7 @@
 import { ArrowLeft, Check } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { requireUser } from '@/features/auth/guard';
 import { BookingActions } from '@/features/booking/BookingActions';
@@ -10,6 +11,9 @@ import { getBooking, isModifiable } from '@/features/booking/store';
 import { fetchRestaurant } from '@/features/restaurants/data';
 import { Link } from '@/i18n/navigation';
 import { formatDate, formatTime } from '@/lib/time';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('bookingSuccess');
 
 export default async function BookingSuccessPage({
   params,
@@ -47,7 +51,7 @@ export default async function BookingSuccessPage({
           {tr('breadcrumbBack')}
         </Link>
 
-        <section className="mx-auto mt-16 max-w-[512px] rounded-[32px] bg-white p-8 shadow-sm">
+        <section className="mx-auto mt-16 max-w-[512px] rounded-[32px] bg-white p-5 shadow-sm sm:p-8">
           <div className="flex flex-col items-center text-center">
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E6F4EA] text-[#1E7B3C]">
               <Check className="h-6 w-6" aria-hidden />
@@ -79,6 +83,7 @@ export default async function BookingSuccessPage({
           </div>
         </section>
       </main>
+      <SiteFooter />
     </>
   );
 }

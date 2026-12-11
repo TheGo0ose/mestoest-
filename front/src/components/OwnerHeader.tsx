@@ -16,21 +16,21 @@ export async function OwnerHeader() {
   const accountLabel = restaurant?.name ?? user?.displayName;
 
   return (
-    <header className="mx-auto mt-8 flex max-w-6xl items-center justify-between gap-4 rounded-full bg-white px-8 py-4 shadow-[0_0_40px_rgba(0,0,0,0.08)]">
+    <header className="mx-auto mt-4 flex w-[calc(100%-2rem)] max-w-6xl items-center justify-between gap-3 rounded-full bg-white px-4 py-4 shadow-[0_0_40px_rgba(0,0,0,0.08)] sm:mt-8 sm:gap-4 sm:px-8">
       <div className="flex items-center gap-4">
-        <Link href="/admin" className="flex items-center gap-3">
+        <Link href="/admin" className="flex items-center gap-2 sm:gap-3">
           <BrandLogo size={40} />
-          <span className="text-xl font-semibold">TableMint</span>
+          <span className="text-lg font-semibold max-[359px]:sr-only sm:text-xl">TableMint</span>
         </Link>
-        <span aria-hidden className="hidden h-6 w-px bg-neutral-200 sm:block" />
-        <span className="hidden text-sm text-neutral-500 sm:block">
+        <span aria-hidden className="hidden h-6 w-px bg-neutral-200 md:block" />
+        <span className="hidden text-sm text-neutral-500 md:block">
           {user?.role === 'MODERATOR' ? t('cabinetModerator') : t('cabinetOwner')}
         </span>
       </div>
 
-      <div className="flex items-center gap-4 text-sm">
+      <div className="flex items-center gap-2 text-sm sm:gap-4">
         {accountLabel && (
-          <span className="hidden max-w-[12rem] truncate sm:block">{accountLabel}</span>
+          <span className="hidden max-w-[12rem] truncate md:block">{accountLabel}</span>
         )}
         <LocaleSwitcher />
         <form action={logoutAction}>
@@ -39,7 +39,7 @@ export async function OwnerHeader() {
             className="flex items-center gap-2 rounded-full px-3 py-2 text-neutral-600 hover:bg-neutral-100"
           >
             <LogOut className="h-4 w-4" aria-hidden />
-            {t('logout')}
+            <span className="sr-only sm:not-sr-only">{t('logout')}</span>
           </button>
         </form>
       </div>

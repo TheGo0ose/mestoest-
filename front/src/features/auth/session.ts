@@ -9,6 +9,7 @@ export type CurrentUser = {
   id: string;
   email: string;
   displayName: string;
+  phone?: string;
   role: Role;
   mustChangePassword: boolean;
 };
@@ -30,6 +31,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     id: res.data.id,
     email: res.data.email,
     displayName: res.data.displayName,
+    phone: res.data.phone,
     role: res.data.role,
     mustChangePassword: Boolean(res.data.mustChangePassword),
   };

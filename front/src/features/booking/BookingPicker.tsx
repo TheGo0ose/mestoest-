@@ -144,7 +144,7 @@ export function BookingPicker({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl bg-white p-8 shadow-sm">
+      <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
             <label htmlFor="booking-date" className="text-sm text-neutral-500">

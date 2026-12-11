@@ -8,12 +8,15 @@ import { CabinetShell } from '@/features/owner/CabinetShell';
 import { OwnerStatsFilters } from '@/features/owner/OwnerStatsFilters';
 import { fetchManagedRestaurants } from '@/features/restaurants/data';
 import { Link, redirect } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
 
 type SearchParams = {
   restaurant?: string | string[];
 };
 
 const one = (v: string | string[] | undefined) => (typeof v === 'string' ? v : '');
+
+export const generateMetadata = pageTitle('statistics');
 
 export default async function StatisticsPage({
   params,
@@ -58,7 +61,7 @@ export default async function StatisticsPage({
       {!result.ok ? (
         <section
           role="alert"
-          className="mt-6 rounded-3xl border border-orange-200 bg-white p-8 shadow-sm"
+          className="mt-6 rounded-3xl border border-orange-200 bg-white p-5 shadow-sm sm:p-8"
         >
           <div className="flex items-start gap-4">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FDE7E0] text-orange-600">
@@ -94,7 +97,7 @@ export default async function StatisticsPage({
               <p className="mt-2 text-4xl font-bold text-neutral-900">
                 {result.stats.totalBookings}
               </p>
-              <p className="mt-2 text-xs text-neutral-400">
+              <p className="mt-2 text-xs text-neutral-500">
                 {tc('statsMetricTotalHint', {
                   confirmed: result.stats.confirmedBookings,
                   cancelled: result.stats.cancelledBookings,
@@ -105,7 +108,7 @@ export default async function StatisticsPage({
             <section className="rounded-3xl bg-white p-6 shadow-sm">
               <p className="text-sm text-neutral-500">{t('metricCovers')}</p>
               <p className="mt-2 text-4xl font-bold text-neutral-900">{result.stats.covers}</p>
-              <p className="mt-2 text-xs text-neutral-400">{t('metricCoversHint')}</p>
+              <p className="mt-2 text-xs text-neutral-500">{t('metricCoversHint')}</p>
             </section>
 
             <section className="rounded-3xl bg-white p-6 shadow-sm">
@@ -113,7 +116,7 @@ export default async function StatisticsPage({
               <p className="mt-2 text-4xl font-bold text-neutral-900">
                 {result.stats.cancelledBookings}
               </p>
-              <p className="mt-2 text-xs text-neutral-400">
+              <p className="mt-2 text-xs text-neutral-500">
                 {t('metricCancelledHint', { rate: result.stats.cancellationRate })}
               </p>
             </section>
@@ -142,7 +145,7 @@ export default async function StatisticsPage({
 
           {/* Информационная плашка внизу */}
           <div className="mt-6 flex items-start gap-3 rounded-2xl border border-neutral-200/70 bg-white/80 p-4 text-xs text-neutral-500">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" aria-hidden />
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" aria-hidden />
             <div>
               <p className="font-semibold text-neutral-700">{tc('statsInfoTitle')}</p>
               <p className="mt-0.5">

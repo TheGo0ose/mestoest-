@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { requireUser } from '@/features/auth/guard';
 import { BookingPicker } from '@/features/booking/BookingPicker';
@@ -10,6 +11,7 @@ import type { Booking } from '@/features/booking/types';
 import { fetchRestaurant } from '@/features/restaurants/data';
 import { Link, redirect } from '@/i18n/navigation';
 import { dateInRestaurantZone, formatDate, formatTime, todayInRestaurantZone } from '@/lib/time';
+import { pageTitle } from '@/lib/pageTitle';
 
 // «Сегодня» меняется каждый день, поэтому страницу нельзя кэшировать при сборке
 export const dynamic = 'force-dynamic';
@@ -22,6 +24,8 @@ type SearchParams = {
 };
 
 const one = (v: string | string[] | undefined) => (typeof v === 'string' ? v : '');
+
+export const generateMetadata = pageTitle('book');
 
 export default async function BookingPage({
   params,
@@ -119,6 +123,7 @@ export default async function BookingPage({
           <RestaurantAside restaurant={restaurant} />
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

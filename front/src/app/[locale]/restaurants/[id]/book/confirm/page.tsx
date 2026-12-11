@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { getCurrentUser } from '@/features/auth/session';
 import { ConfirmCard } from '@/features/booking/ConfirmCard';
@@ -8,10 +9,13 @@ import { RestaurantAside } from '@/features/booking/RestaurantAside';
 import { fetchRestaurant } from '@/features/restaurants/data';
 import { Link, redirect } from '@/i18n/navigation';
 import { dateInRestaurantZone } from '@/lib/time';
+import { pageTitle } from '@/lib/pageTitle';
 
 type SearchParams = { startsAt?: string | string[]; guests?: string | string[] };
 
 const one = (v: string | string[] | undefined) => (typeof v === 'string' ? v : '');
+
+export const generateMetadata = pageTitle('confirm');
 
 export default async function ConfirmPage({
   params,
@@ -65,14 +69,14 @@ export default async function ConfirmPage({
             </div>
 
             {user ? (
-              <section className="rounded-3xl bg-white p-8 shadow-sm">
+              <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
                 <h2 className="text-lg font-semibold">
                   {t('signedInAs', { name: user.displayName })}
                 </h2>
                 <p className="mt-2 text-neutral-500">{t('accountHint')}</p>
               </section>
             ) : (
-              <section className="rounded-3xl bg-white p-8 shadow-sm">
+              <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
                 <h2 className="text-lg font-semibold">{t('signInTitle')}</h2>
                 <p className="mt-2 text-neutral-500">{t('signInHint')}</p>
                 {/* Экрана входа C8 ещё нет: ссылка заработает, когда мы его сделаем */}
@@ -103,6 +107,7 @@ export default async function ConfirmPage({
           <RestaurantAside restaurant={restaurant} />
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

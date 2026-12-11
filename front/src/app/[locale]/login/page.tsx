@@ -4,6 +4,9 @@ import { LoginForm } from '@/features/auth/LoginForm';
 import { getCurrentUser } from '@/features/auth/session';
 import { redirect } from '@/i18n/navigation';
 import { landingPath } from '@/features/auth/guard';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('login');
 
 export default async function LoginPage({
   params,

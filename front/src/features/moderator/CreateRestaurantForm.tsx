@@ -79,7 +79,7 @@ export function CreateRestaurantForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-3xl bg-white p-8 shadow-sm">
+    <form onSubmit={handleSubmit} className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
       {/* Шапка формы */}
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-semibold text-neutral-900">{t('createRestaurantTitle')}</h2>
@@ -190,7 +190,7 @@ export function CreateRestaurantForm({
               ))}
             </SelectField>
             {selectedOwner && (
-              <p className="mt-1.5 text-xs text-neutral-400">
+              <p className="mt-1.5 text-xs text-neutral-500">
                 {t('ownerActiveAccount', { email: selectedOwner.email })}
               </p>
             )}
@@ -221,7 +221,7 @@ export function CreateRestaurantForm({
 
       {/* Информационный коллаут */}
       <div className="mt-6 flex items-start gap-3 rounded-2xl bg-neutral-50 p-4">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" aria-hidden />
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" aria-hidden />
         <div className="text-xs">
           <p className="font-semibold text-neutral-800">{t('restaurantDraftCalloutTitle')}</p>
           <p className="mt-0.5 text-neutral-500">{t('restaurantDraftCalloutText')}</p>
@@ -229,7 +229,7 @@ export function CreateRestaurantForm({
       </div>
 
       {/* Параметры посадки */}
-      <div className="mt-6 flex flex-wrap items-center justify-between border-t border-neutral-100 pt-4 text-xs text-neutral-400">
+      <div className="mt-6 flex flex-wrap items-center justify-between border-t border-neutral-100 pt-4 text-xs text-neutral-500">
         <span>{t('sittingDuration')}</span>
         <span>{t('slotStepInfo')}</span>
       </div>

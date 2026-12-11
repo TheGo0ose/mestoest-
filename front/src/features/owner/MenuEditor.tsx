@@ -174,7 +174,7 @@ export function MenuEditor({
           {/* Шапка раздела */}
           <div className="flex items-center gap-3 border-b border-neutral-100 px-6 py-4">
             <div className="min-w-0 flex-1">
-              <p className="mb-1 text-xs font-semibold tracking-wide text-neutral-400 uppercase">
+              <p className="mb-1 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
                 {t('colSectionName')}
               </p>
               <input
@@ -212,7 +212,7 @@ export function MenuEditor({
 
           {/* Заголовок колонок позиций */}
           {section.items.length > 0 && (
-            <div className="hidden grid-cols-[1fr_120px_120px_60px_40px] gap-4 border-b border-neutral-50 bg-neutral-50 px-6 py-2 text-xs font-semibold tracking-wide text-neutral-400 uppercase sm:grid">
+            <div className="hidden grid-cols-[1fr_120px_120px_60px_40px] gap-4 border-b border-neutral-50 bg-neutral-50 px-6 py-2 text-xs font-semibold tracking-wide text-neutral-500 uppercase sm:grid">
               <span>{t('colItemName')}</span>
               <span>{t('colPrice')}</span>
               <span>{t('colAvailable')}</span>
@@ -264,7 +264,7 @@ export function MenuEditor({
                           }
                           className="w-full rounded-xl border border-neutral-200 px-3 py-2 font-mono text-sm"
                         />
-                        <p className="text-xs text-neutral-400">{t('priceHint')}</p>
+                        <p className="text-xs text-neutral-500">{t('priceHint')}</p>
                       </div>
                     </div>
                     <div className="mt-3 space-y-1">
@@ -310,7 +310,7 @@ export function MenuEditor({
                           {t('cancelEdit')}
                         </button>
                       </div>
-                      <span className="text-xs text-neutral-400">{t('noLeave')}</span>
+                      <span className="text-xs text-neutral-500">{t('noLeave')}</span>
                     </div>
                   </div>
                 );
@@ -324,7 +324,7 @@ export function MenuEditor({
                   <div>
                     <p className="font-medium">{item.name || '—'}</p>
                     {item.description && (
-                      <p className="text-xs text-neutral-400">{item.description}</p>
+                      <p className="text-xs text-neutral-500">{item.description}</p>
                     )}
                   </div>
                   <span className="font-mono">{item.price} сом</span>
@@ -335,13 +335,13 @@ export function MenuEditor({
                     />
                     <span className="text-xs text-neutral-500">{t('inMenu')}</span>
                   </div>
-                  <span className="text-neutral-400">{iIdx + 1}</span>
+                  <span className="text-neutral-500">{iIdx + 1}</span>
                   <button
                     type="button"
                     onClick={() => setEditing({ sectionId: section.id, itemId: item.id })}
                     className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-neutral-100"
                   >
-                    <Pencil className="h-4 w-4 text-neutral-400" />
+                    <Pencil className="h-4 w-4 text-neutral-500" />
                   </button>
                 </div>
               );
@@ -362,7 +362,7 @@ export function MenuEditor({
       ))}
 
       {/* Сноска */}
-      {sections.length > 0 && <p className="text-xs text-neutral-400">{t('menuFootnote')}</p>}
+      {sections.length > 0 && <p className="text-xs text-neutral-500">{t('menuFootnote')}</p>}
 
       {/* Статус */}
       <div aria-live="polite" className="space-y-3">

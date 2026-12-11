@@ -5,6 +5,9 @@ import { MenuEditor } from '@/features/owner/MenuEditor';
 import { getReadiness } from '@/features/owner/readiness';
 import { getOwnerRestaurant, isMenuSaved } from '@/features/owner/store';
 import { redirect } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
+export const generateMetadata = pageTitle('menu');
+
 export default async function MenuPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -21,7 +24,7 @@ export default async function MenuPage({ params }: { params: Promise<{ locale: s
 
   return (
     <OwnerShell restaurant={restaurant} readiness={readiness} active="menu">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs font-semibold tracking-wide text-orange-500 uppercase">
             {t('labelOnboarding')}

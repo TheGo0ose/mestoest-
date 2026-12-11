@@ -1,11 +1,15 @@
 import { ArrowLeft } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { getCurrentUser } from '@/features/auth/session';
 import { ContactForm } from '@/features/contact/ContactForm';
 import { fetchRestaurant } from '@/features/restaurants/data';
 import { Link } from '@/i18n/navigation';
+import { pageTitle } from '@/lib/pageTitle';
+
+export const generateMetadata = pageTitle('contact');
 
 export default async function ContactPage({
   params,
@@ -47,6 +51,7 @@ export default async function ContactPage({
           />
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }
